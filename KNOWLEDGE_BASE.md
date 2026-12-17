@@ -12,6 +12,12 @@ Confidence tags: **[C]** = confirmed by 2+ sources, **[S]** = single source, **[
 - **Every ring can roll skill lines, but only active skills.**
   - A regular Unique ring has 4 lines, plus 1 from a Philosopher's Stone, for 5 in total.
   - A crafted ring has 5 lines, plus 1 from a Philosopher's Stone, for 6 in total.
+- **Transmuting a new card (Global):**
+  - You can choose which skills the card gets.
+  - Choosing all 4 skills costs **11M kinah + 70 Soul Crystals**, and the crystals take a long time to gather.
+  - **Magic Armor and Primal Vigor** cards only let you choose **2 skills**; the other 2 are random.
+  - The cost of choosing fewer skills is unknown.
+- **Level reroll:** redistributes a card's levels at random. Each try costs **100k kinah + 2 Soul Crystals**.
 - Compass cards without Defiance exist. Defiance is one of the 6 skills a Compass card can roll, not a guaranteed one.
 
 Raw research and machine-readable data are in `research/`:

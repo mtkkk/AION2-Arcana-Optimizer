@@ -186,6 +186,11 @@ td input[type=number]{width:46px;padding:5px 3px}td{white-space:nowrap}td:last-c
 .tv{text-align:right}.mk{font-weight:700;color:var(--good);text-align:center}.tr.miss .mk,.tr.miss .tv{color:var(--bad)}
 .legend{display:flex;align-items:center;gap:5px;margin-top:8px}.legend i,.legend u{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:6px}.legend u{width:2px;background:#fff}
 .bon{font-size:12.5px;padding:6px 10px;border-left:3px solid var(--c);background:#0e0b13;border-radius:6px;margin-bottom:4px}.bon b{color:var(--c)}
+.mc.new{border-color:#62d39470;border-style:dashed;border-left-style:solid;box-shadow:0 6px 18px -10px #62d39466}
+.badge2.nw{background:#62d39422;color:var(--good);border-color:#62d39466}
+.act.nwa{background:#62d3940d;border-color:#62d39455}.act.nwa .ai{background:#62d39426;color:var(--good)}
+.cost{margin-top:3px;font-size:11.5px;color:var(--dim)}
+.vbar button{padding:6px 14px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -203,6 +208,7 @@ td input[type=number]{width:46px;padding:5px 3px}td{white-space:nowrap}td:last-c
       <p class="desc">Add every ring you own that has skill lines. <b>Lock</b> the lines you want to keep. Set a line to <b>Reroll</b> if you are willing to reroll it, and the optimizer will pick the best skill for it. You equip 2 rings: tick <b>Must use</b> on a ring to always equip it. Otherwise the optimizer picks the best 2 of all the rings you added.</p><div id="rings"></div><button id="addRing">+ Add ring</button></section>
     <section><h2>Goals</h2>
       <div class="row small" style="margin-bottom:10px"><b>Base level for all skills</b> <input id="baseAll" type="number" min="0" max="14"> <span class="dim">Your skill points + Daevanion (0-14). Leave a skill's Base empty to use this value, or type a number there to override it.</span></div>
+      <div class="row small" style="margin-bottom:10px"><b>New cards to suggest</b> <select id="newN"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <span class="dim">If what you own can't reach your targets, design up to this many cards to transmute (0 = only use what you own).</span></div>
       <div class="row small" style="margin-bottom:6px">Require set <select id="reqSet"></select> <select id="reqN"><option value="2">2pc</option><option value="4">4pc</option></select>
         <span class="dim">Wt (weight) blank = auto: 1 with a target, else 0.</span></div>
       <table><thead><tr><th>Skill</th><th>Base</th><th>Target</th><th>Wt</th><th>Level (ticks 8/12/16/20)</th></tr></thead><tbody id="goals"></tbody></table>
@@ -582,12 +588,53 @@ const paintBars=r=>{for(const s in bars)paintBar(s,r?r.totals.find(x=>x.skill===
 const ownedNo=(id,slot)=>{const l=S.cards.filter(c=>c.slot===slot);return[l.findIndex(c=>c.id===id)+1,l.length]};
 const ringNo=id=>S.rings.findIndex(r=>r.id===id)+1;
 const kpi=(v,l)=>h('div',{class:'kpi'},h('b',{},v),h('span',{},l));
+// ---- new cards (not owned yet) ----
+const NEWMAP={};
+const PICK2=['Primal Vigor','Magic Armor'];
+function valueMap(r){const m={};for(const t of r.totals){if(t.target!=null&&t.total<t.target)m[t.skill]=1000*Math.max(1,t.weight)*(t.target-t.total);else if(t.target==null&&t.weight>0)m[t.skill]=t.weight}return m}
+function designNew(slot,st,r){
+ const set=st.requireSet?st.requireSet.set:null;
+ if(set&&slot==='Scales'&&!SCALES_SETS.includes(set))return null;
+ const max=set&&PICK2.includes(set)?2:4,vm=valueMap(r),pool=C.pool(st.class,slot);
+ const pick=pool.filter(n=>vm[n]>=1000).sort((a,b)=>vm[b]-vm[a]).slice(0,max);
+ if(!pick.length)return null;
+ for(const n of pool.filter(n=>vm[n]>0&&vm[n]<1000).sort((a,b)=>vm[b]-vm[a]))if(pick.length<max)pick.push(n);
+ const fill=pool.filter(n=>!pick.includes(n)).sort((a,b)=>(vm[a]||0)-(vm[b]||0)).slice(0,4-pick.length);
+ if(pick.length+fill.length<4)return null;
+ const id='new-'+slot+'-'+uid();NEWMAP[id]={pick,set,max};
+ const lv=[1,1,1,1];let extra=5;for(let i=0;i<4&&extra>0;i++){const a=Math.min(3,extra);lv[i]+=a;extra-=a}
+ return{id,slot,set:set||'Punishing Overture',mode:'reroll',skills:[...fill,...pick].map((n,i)=>({n,l:lv[i]})).reverse()};
+}
+async function planNew(st0,res0,N){
+ let st=JSON.parse(JSON.stringify(st0)),best=res0.results[0],out=null;const added=[];
+ for(let k=0;k<N&&best&&!best.reached;k++){
+  let pk=null;
+  for(const slot of SLOTS){
+   const card=designNew(slot,st,best);if(!card)continue;
+   const s2={...st,cards:[...st.cards,card]};
+   $('status').textContent='Designing new card '+(k+1)+' of up to '+N+' ('+slot+')...';await new Promise(r=>setTimeout(r,0));
+   const r=C.optimizeSync(s2,{maxExhaustive:60000}),top=r.results[0];
+   if(!top||!top.cards.some(c=>c.id===card.id)||top.deficit>=best.deficit)continue;
+   const key=[top.deficit,NEWMAP[card.id].pick.length,top.changes];
+   if(!pk||key[0]<pk.key[0]||key[0]===pk.key[0]&&(key[1]<pk.key[1]||key[1]===pk.key[1]&&key[2]<pk.key[2]))pk={key,s2,r,card};
+  }
+  if(!pk)break;
+  st=pk.s2;best=pk.r.results[0];out=pk.r;added.push(pk.card);
+ }
+ return{added,res:out};
+}
+// ---- results ----
 function actionsOf(r){const a=[];
- r.cards.forEach(c=>{if(!c.id)return;const ch=c.skills.filter(x=>x.l!==x.old);if(ch.length)a.push({kind:'card',c,ch})});
+ r.cards.forEach(c=>{if(!c.id)return;if(NEWMAP[c.id]){a.push({kind:'new',c});return}const ch=c.skills.filter(x=>x.l!==x.old);if(ch.length)a.push({kind:'card',c,ch})});
  r.rings.forEach(g=>g.lines.forEach((l,k)=>{if(l.changed)a.push({kind:'ring',g,k,l})}));return a}
 const lvBadge=x=>x.l!==x.old?h('span',{class:'lvc'},h('s',{},x.old),'\u2192',x.l):h('span',{class:'lvs'},'+'+x.l);
+const setLbl=c=>{const nw=NEWMAP[c.id];return nw&&!nw.set?'New '+c.slot:c.slot+' of '+SHORT[c.set]};
 function miniCard(c){
  if(!c.id)return h('div',{class:'mc empty'},h('div',{class:'mch'},h('div',{class:'art fb'},c.slot[0]),h('div',{class:'mtt'},h('div',{class:'mct'},c.slot),h('div',{class:'dim small'},'No card owned for this slot'))));
+ const nw=NEWMAP[c.id];
+ if(nw)return h('div',{class:'mc new',style:'--c:'+(nw.set?SETS[nw.set].color:'#62d394')},
+  h('div',{class:'mch'},cardArt(c.slot,c.set),h('div',{class:'mtt'},h('div',{class:'mct'},setLbl(c)),h('div',{class:'dim small'},'Not owned yet: transmute it')),h('span',{class:'badge2 nw'},'NEW')),
+  c.skills.map(x=>nw.pick.includes(x.n)?h('div',{class:'ml'},skIcon(x.n),skName(x.n),h('span',{class:'lvs'},'+'+x.l)):h('div',{class:'ml'},h('i',{class:'sic fb st'},'?'),h('span',{class:'dim snm'},'Random skill'),h('span',{class:'lvs dim'},'+'+x.l))));
  const[n,of]=ownedNo(c.id,c.slot),chg=c.skills.some(x=>x.l!==x.old);
  return h('div',{class:'mc'+(chg?' chg':''),style:'--c:'+SETS[c.set].color},
   h('div',{class:'mch'},cardArt(c.slot,c.set),h('div',{class:'mtt'},h('div',{class:'mct'},c.slot+' of '+SHORT[c.set]),
@@ -612,37 +659,52 @@ function targetsView(r){
    h('b',{class:'tv'},x.total+(x.target!=null?' / '+x.target:'')),h('span',{class:'mk'},ok?'\u2713':'\u2212'+(x.target-x.total)))}),
   h('div',{class:'legend small dim'},h('i',{class:'b'}),'base',h('i',{class:'c'}),'cards',h('i',{class:'r'}),'rings',h('u'),'target'));
 }
+function newAction(c){const nw=NEWMAP[c.id],pk=c.skills.filter(x=>nw.pick.includes(x.n)),setTxt=nw.set?' of '+SHORT[nw.set]:'';
+ return h('div',{},'Transmute a new ',h('b',{},c.slot+setTxt),' choosing ',pk.map((x,k)=>[k?(k===pk.length-1?' and ':', '):'',skName(x.n)]),
+  pk.length<4?' (the other '+(4-pk.length)+' skill'+(4-pk.length>1?'s are':' is')+' random)':'',pk.every(x=>x.l<=1)?'. Any levels work, no rerolls needed.':['. Then reroll its levels until you get at least ',pk.filter(x=>x.l>1).map((x,k)=>[k?', ':'',skName(x.n),' +'+x.l]),'.'],
+  h('div',{class:'cost'},(pk.length===4?'Choosing 4 skills costs 11M kinah + 70 Soul Crystals. ':'')+'Each level reroll costs 100k kinah + 2 Soul Crystals and is random.'+(!nw.set&&pk.length<=2?' You only need to choose '+pk.length+' skill'+(pk.length>1?'s':'')+', so a Primal Vigor or Magic Armor card works too.':!nw.set?' Use an Indomitable, Punishment or Protection card: those let you choose up to 4 skills.':'')))}
 function detailView(r,i){
- const acts=actionsOf(r),cr=acts.filter(a=>a.kind==='card').length,rl=acts.length-cr;
+ const acts=actionsOf(r),nc=acts.filter(a=>a.kind==='new').length,cr=acts.filter(a=>a.kind==='card').length,rl=acts.length-cr-nc;
  return h('div',{class:'det'},
   h('div',{class:'dh'},h('div',{},h('div',{class:'dtitle'},'Option '+(i+1)),h('div',{class:r.reached?'ok':'err'},r.reached?'\u2713 All targets reached':'Short by '+r.deficit+' level'+(r.deficit===1?'':'s'))),
-   h('div',{class:'kpis'},kpi(cr,'card rerolls'),kpi(rl,'ring lines'))),
+   h('div',{class:'kpis'},nc?kpi(nc,nc===1?'new card':'new cards'):null,kpi(cr,'card rerolls'),kpi(rl,'ring lines'))),
   h('div',{},h('div',{class:'sub'},'What to do'),
-   acts.length?acts.map(a=>h('div',{class:'act'},h('span',{class:'ai'},'\u21bb'),a.kind==='card'
-    ?h('div',{},'Reroll the levels on ',h('b',{},a.c.slot+' of '+SHORT[a.c.set]),' to get ',a.ch.map((x,k)=>[k?', ':'',skName(x.n),' '+x.old+' \u2192 '+x.l]))
+   acts.length?acts.map(a=>h('div',{class:'act'+(a.kind==='new'?' nwa':'')},h('span',{class:'ai'},a.kind==='new'?'+':'\u21bb'),a.kind==='new'?newAction(a.c):a.kind==='card'
+    ?h('div',{},'Reroll the levels on ',h('b',{},a.c.slot+' of '+SHORT[a.c.set]),' to get ',a.ch.map((x,k)=>[k?', ':'',skName(x.n),' '+x.old+' \u2192 '+x.l]),h('div',{class:'cost'},'100k kinah + 2 Soul Crystals per try (random).'))
     :h('div',{},'Reroll ',h('b',{},'Ring '+ringNo(a.g.id)+', line '+(a.k+1)),' from ',a.l.old?skName(a.l.old):h('span',{class:'dim'},'stat line'),' into ',skName(a.l.skill))))
    :h('div',{class:'act ok'},h('span',{class:'ai'},'\u2713'),h('div',{},'Nothing to reroll. Just equip the cards and rings below.'))),
   h('div',{},h('div',{class:'sub'},'Equip'),h('div',{class:'mgrid'},r.cards.map(miniCard),r.rings.map(miniRing))),
   targetsView(r),
   r.bonuses.length?h('div',{},h('div',{class:'sub'},'Set bonuses'),r.bonuses.map(b=>h('div',{class:'bon',style:'--c:'+SETS[b.set].color},h('b',{},b.set+' '+b.pieces+'pc'),' ',h('span',{class:'dim'},SETS[b.set]['b'+b.pieces])))):null);
 }
+let lastPlan=null,view='own';
+const curRes=()=>view==='new'&&lastPlan&&lastPlan.res?lastPlan.res:lastRes;
 const optTab=(r,i)=>h('button',{class:'otab'+(i===sel?' on':''),onclick:()=>select(i)},h('b',{},'#'+(i+1)),
  h('span',{class:r.reached?'ok':'err'},r.reached?'\u2713 targets':'\u2212'+r.deficit+' lvl'),h('span',{class:'dim'},r.changes+' change'+(r.changes===1?'':'s')));
-function select(i){sel=i;$('results').replaceChildren(h('div',{class:'sub',style:'margin-top:14px'},'Best options'),h('div',{class:'otabs'},lastRes.results.map(optTab)),detailView(lastRes.results[i],i));paintBars(lastRes.results[i])}
+function viewBar(){
+ if(!lastPlan)return null;const n=lastPlan.added.length,own=lastRes.results[0];
+ const note=own.reached?'Your cards already reach every target, so no new cards are needed.':!n?'New cards would not get you closer to your targets.':null;
+ return h('div',{},h('div',{class:'seg vbar'},h('button',{class:view==='own'?'on':'',onclick:()=>{view='own';select(0)}},'With what you own'),
+  h('button',{class:view==='new'?'on':'',disabled:!n,onclick:()=>{view='new';select(0)}},n?'With '+n+' new card'+(n>1?'s':''):'With new cards')),note?h('div',{class:'small dim',style:'margin-top:6px'},note):null);
+}
+function select(i){sel=i;const R=curRes();$('results').replaceChildren(h('div',{style:'margin-top:14px'},viewBar()),h('div',{class:'sub',style:'margin-top:14px'},'Best options'),h('div',{class:'otabs'},R.results.map(optTab)),detailView(R.results[i],i));paintBars(R.results[i])}
 const emptyHint=()=>h('div',{class:'hint'},'Add the cards and rings you own, set your target levels in Goals, then press ',h('b',{},'Calculate'),'. The best setups appear here, with exactly what to reroll.');
-function showResults(res){
- lastRes=res;sel=-1;const box=$('results');box.replaceChildren();
+function showResults(res,plan){
+ lastRes=res;lastPlan=plan;view=plan&&plan.added.length?'new':'own';sel=-1;const box=$('results');box.replaceChildren();
  const w=$('warns');w.replaceChildren(...res.warnings.map(x=>h('div',{class:'warn'},x)));
  if(res.approximate)w.append(h('div',{class:'warn'},'Search space has '+res.total.toLocaleString()+' combinations (over 200,000): local search was used, so these results are approximate.'));
  if(!res.results.length){box.append(h('div',{class:'hint'},'No valid setup found'+(S.requireSet?' (check the required set filter).':'.')));paintBars(null);return}
- if(!res.anyReached)w.append(h('div',{class:'warn'},'No setup reaches every target: showing the closest ones.'));
+ if(!res.anyReached&&!(plan&&plan.res&&plan.res.anyReached))w.append(h('div',{class:'warn'},'No setup reaches every target: showing the closest ones.'));
  select(0);
 }
 async function calculate(){
  const btn=$('go');btn.disabled=true;$('status').textContent='Calculating...';
  const st=JSON.parse(JSON.stringify(S));for(const k of[...D[S.class].a,...D[S.class].p]){const g=st.goals[k]=st.goals[k]||{};g.base=effBase(g)}
  try{const res=await C.optimize(st,{chunkMs:12,onProgress:p=>{$('pbar').style.width=Math.round(p*100)+'%'}});
-  if(res.error){$('status').textContent=res.error}else{showResults(res);$('status').textContent=res.evaluated.toLocaleString()+' setups checked'}}
+  if(res.error){$('status').textContent=res.error}else{
+   const N=+S.newCards||0;let plan=null;
+   if(N>0&&res.results.length)plan=res.results[0].reached?{added:[],res:null}:await planNew(st,res,N);
+   showResults(res,plan);$('status').textContent=res.evaluated.toLocaleString()+' setups checked'}}
  catch(e){$('status').textContent='Error: '+e.message;console.error(e)}
  btn.disabled=false;
 }
@@ -650,7 +712,7 @@ async function calculate(){
 // ---- header / persistence ----
 function fullRender(){
  paintCls();renderInv();renderGoals();
- $('baseAll').value=S.baseAll??14;$('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
+ $('baseAll').value=S.baseAll??14;$('newN').value=S.newCards||0;$('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
  lastRes=null;sel=-1;$('results').replaceChildren();$('warns').replaceChildren();$('pbar').style.width='0';$('status').textContent='';$('results').append(emptyHint());
 }
 const ICONS={"Gladiator":"https://metabot.gg/web/aion2/classes/gladiator.webp","Templar":"https://metabot.gg/web/aion2/classes/templar.webp","Assassin":"https://metabot.gg/web/aion2/classes/assassin.webp","Ranger":"https://metabot.gg/web/aion2/classes/ranger.webp","Sorcerer":"https://metabot.gg/web/aion2/classes/sorcerer.webp","Spiritmaster":"https://metabot.gg/web/aion2/classes/spiritmaster.webp","Cleric":"https://metabot.gg/web/aion2/classes/cleric.webp","Chanter":"https://metabot.gg/web/aion2/classes/chanter.webp","Brawler":"https://metabot.gg/web/aion2/classes/brawler.webp"};
@@ -660,6 +722,7 @@ $('clsBar').replaceChildren(...Object.keys(D).map(c=>h('button',{class:'cls','da
 $('reqSet').replaceChildren(h('option',{value:''},'(none)'),...Object.keys(SETS).map(s=>h('option',{value:s},s)));
 const setReq=()=>{const s=$('reqSet').value;S.requireSet=s?{set:s,pieces:+$('reqN').value}:null;$('reqN').disabled=!s;save()};
 $('baseAll').onchange=e=>{S.baseAll=Math.max(0,Math.min(14,Math.round(+e.target.value||0)));e.target.value=S.baseAll;save();renderGoals()};
+$('newN').onchange=e=>{S.newCards=+e.target.value;save()};
 $('reqSet').onchange=setReq;$('reqN').onchange=setReq;
 $('addRing').onclick=()=>{S.rings.push({id:uid(),pinned:false,lines:[0,1,2,3].map(()=>({skill:null,locked:true}))});onInvChange()};
 $('go').onclick=calculate;
