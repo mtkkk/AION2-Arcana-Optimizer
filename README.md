@@ -32,4 +32,4 @@ Link to share: **https://mtkkk.github.io/AION2-Arcana-Optimizer/**
 
 ## Want your own copy instead? (optional)
 You only need one file: [`arcana-simulator.html`](arcana-simulator.html).
-It still needs an internet connection for the images, fonts and 3D view.
+It still needs an internet connection for the images and fonts.

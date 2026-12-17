@@ -8,7 +8,7 @@ Confidence tags: **[C]** = confirmed by 2+ sources, **[S]** = single source, **[
 ## 0. Confirmed in game by the user (Global) [U]
 - The simulator only considers **Unique** cards, always enhanced to **+5**.
 - A card can have at most **+4 on any one skill**.
-- **Scales is live on Global.** Its max enhance is +5.
+- **Scales is live on Global.** Its max enhance is +5. Scales only comes in the **Indomitable Dedication, Punishing Overture and Protected Soul** sets; there is no Primal Vigor or Magic Armor Scales.
 - **Every ring can roll skill lines, but only active skills.**
   - A regular Unique ring has 4 lines, plus 1 from a Philosopher's Stone, for 5 in total.
   - A crafted ring has 5 lines, plus 1 from a Philosopher's Stone, for 6 in total.

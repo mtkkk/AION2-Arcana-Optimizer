@@ -81,7 +81,7 @@ Output: `C:\Claude\AION2\arcana-simulator.html`. One self-contained file: three.
    - per-skill totals against targets
    - the set bonuses
    - the change count
-5. **three.js scene:**
+5. **three.js scene** (removed on 2026-12-17 at the user's request; ignore this item):
    - Shows the current or selected result: 6 cards fanned in an arc (canvas-texture faces with slot, set colour and the 4 skills with level pips) and 2 rings (torus meshes, one glowing gem per skill line).
    - Hovering tilts a card.
    - Clicking a result animates the cards into place.
