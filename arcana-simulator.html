@@ -561,7 +561,7 @@ function renderGoals(){
   const g=S.goals[s]=S.goals[s]||{};
   const tIn=h('input',{type:'number',min:1,max:99,value:g.target??'',placeholder:'-',onchange:e=>{g.target=e.target.value===''?null:Math.max(1,Math.min(99,+e.target.value));tIn.value=g.target??'';upd()}});
   const wIn=h('input',{type:'number',min:0,max:5,value:g.weight??'',placeholder:'auto',style:'width:48px',onchange:e=>{g.weight=e.target.value===''?null:Math.max(0,Math.min(5,Math.round(+e.target.value)));wIn.value=g.weight??'';upd()}});
-  const bIn=h('input',{type:'number',min:0,max:14,value:g.base??'',placeholder:String(S.baseAll||0),title:'Empty = use the base level for all skills',onchange:e=>{g.base=e.target.value===''?null:Math.max(0,Math.min(14,Math.round(+e.target.value||0)));bIn.value=g.base??'';upd()}});
+  const bIn=h('input',{type:'number',min:0,max:14,value:g.base??'',placeholder:String(S.baseAll??14),title:'Empty = use the base level for all skills',onchange:e=>{g.base=e.target.value===''?null:Math.max(0,Math.min(14,Math.round(+e.target.value||0)));bIn.value=g.base??'';upd()}});
   const fill=h('i'),txt=h('span',{class:'small dim'}),bar=h('div',{class:'bar'},fill,[8,12,16,20].map(t=>h('u',{style:'left:'+t/24*100+'%'})));
   const tm=h('u',{class:'t'});bar.append(tm);
   bars[s]={fill,txt,tm};
@@ -572,7 +572,7 @@ function renderGoals(){
   paintBar(s);
  }
 }
-const effBase=g=>g.base??(S.baseAll||0);
+const effBase=g=>g.base??(S.baseAll??14);
 function paintBar(s,total){const g=S.goals[s]||{},b=bars[s];if(!b)return;const t=total??effBase(g);
  b.fill.style.width=Math.min(100,t/24*100)+'%';b.tm.style.display=g.target>0?'block':'none';b.tm.style.left=Math.min(100,(g.target||0)/24*100)+'%';
  b.txt.textContent=t+(g.target>0?' / '+g.target:'');b.txt.style.color=g.target>0&&t<g.target?'var(--bad)':'';}
@@ -650,7 +650,7 @@ async function calculate(){
 // ---- header / persistence ----
 function fullRender(){
  paintCls();renderInv();renderGoals();
- $('baseAll').value=S.baseAll||0;$('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
+ $('baseAll').value=S.baseAll??14;$('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
  lastRes=null;sel=-1;$('results').replaceChildren();$('warns').replaceChildren();$('pbar').style.width='0';$('status').textContent='';$('results').append(emptyHint());
 }
 const ICONS={"Gladiator":"https://metabot.gg/web/aion2/classes/gladiator.webp","Templar":"https://metabot.gg/web/aion2/classes/templar.webp","Assassin":"https://metabot.gg/web/aion2/classes/assassin.webp","Ranger":"https://metabot.gg/web/aion2/classes/ranger.webp","Sorcerer":"https://metabot.gg/web/aion2/classes/sorcerer.webp","Spiritmaster":"https://metabot.gg/web/aion2/classes/spiritmaster.webp","Cleric":"https://metabot.gg/web/aion2/classes/cleric.webp","Chanter":"https://metabot.gg/web/aion2/classes/chanter.webp","Brawler":"https://metabot.gg/web/aion2/classes/brawler.webp"};
