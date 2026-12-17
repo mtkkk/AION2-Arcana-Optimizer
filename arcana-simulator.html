@@ -198,12 +198,13 @@ td input[type=number]{width:46px;padding:5px 3px}td{white-space:nowrap}td:last-c
 <main>
   <div class="col">
     <section><h2>Your arcana cards <span class="dim small">(unique +5, 4 skills, levels 1-4, total 9)</span></h2>
-      <p class="desc">Add <b>every arcana card you own</b>, not just the ones you have equipped. For each one, pick its set and its 4 skills with their levels, exactly as shown in game. Drag the <b>&#10303;</b> handle to put the lines in the same order as your card. Then choose what the optimizer may do with it: <b>Pin</b> always equips it, <b>Keep</b> lets it be swapped for another card you own, and <b>Reroll</b> also lets its 9 levels be moved between its 4 skills.</p><div id="cards"></div></section>
+      <p class="desc">Add <b>every arcana card you own</b>, not just the ones you have equipped. For each one, pick its set and its 4 skills with their levels, exactly as shown in game. Then choose what the optimizer may do with it: <b>Must use</b> always equips it exactly as it is. <b>As is</b> keeps its levels as they are, but it may be left out for a better card you own. <b>Reroll</b> may also move its 9 levels between its 4 skills, to show you what to reroll for.</p><div id="cards"></div></section>
     <section><h2>Your rings <span class="dim small">(active skills only, no repeats)</span></h2>
-      <p class="desc">Add every ring you own that has skill lines. <b>Lock</b> the lines you want to keep. Set a line to <b>Reroll</b> if you are willing to reroll it, and the optimizer will pick the best skill for it.</p><div id="rings"></div><button id="addRing">+ Add ring</button></section>
+      <p class="desc">Add every ring you own that has skill lines. <b>Lock</b> the lines you want to keep. Set a line to <b>Reroll</b> if you are willing to reroll it, and the optimizer will pick the best skill for it. You equip 2 rings: tick <b>Must use</b> on a ring to always equip it. Otherwise the optimizer picks the best 2 of all the rings you added.</p><div id="rings"></div><button id="addRing">+ Add ring</button></section>
     <section><h2>Goals</h2>
+      <div class="row small" style="margin-bottom:10px"><b>Base level for all skills</b> <input id="baseAll" type="number" min="0" max="14"> <span class="dim">Your skill points + Daevanion (0-14). Leave a skill's Base empty to use this value, or type a number there to override it.</span></div>
       <div class="row small" style="margin-bottom:6px">Require set <select id="reqSet"></select> <select id="reqN"><option value="2">2pc</option><option value="4">4pc</option></select>
-        <span class="dim">Base = skill points + Daevanion (0-14). Weight blank = auto (1 with target, else 0).</span></div>
+        <span class="dim">Wt (weight) blank = auto: 1 with a target, else 0.</span></div>
       <table><thead><tr><th>Skill</th><th>Base</th><th>Target</th><th>Wt</th><th>Level (ticks 8/12/16/20)</th></tr></thead><tbody id="goals"></tbody></table>
     </section>
   </div>
@@ -499,7 +500,7 @@ function openPick(anchor,{options,used,current,allowStat,onPick}){
 }
 // ---- card editor ----
 const poolOf=slot=>C.pool(S.class,slot);
-const MODES_UI=[['pinned','Pin','Pinned: always equipped, levels fixed'],['keep','Keep','Keep levels: may be swapped for another owned card, levels fixed'],['reroll','Reroll','Reroll levels: may be swapped, and its 9 points can move between its same 4 skills']];
+const MODES_UI=[['pinned','Must use','Must use: always equipped, levels stay as they are'],['keep','As is','As is: levels stay as they are; may be left out for a better card you own'],['reroll','Reroll','Reroll: may be left out, and its 9 levels may move between its same 4 skills']];
 function cardEditor(card){
  const errs=C.validateCard(card,S.class),left=9-card.skills.reduce((a,x)=>a+(x.l||0),0),p=poolOf(card.slot),upd=()=>onInvChange();
  const rows=card.skills.map((x,i)=>{const used=card.skills.filter((_,k)=>k!==i).map(y=>y.n),max=Math.min(4,x.l+Math.max(0,left));
@@ -535,7 +536,7 @@ function ringEditor(r,i){
    h('div',{class:'ttl'},h('div',{class:'nm'},'Ring '+(i+1)),
     h('div',{class:'seg sm'},[[4,'Regular unique'],[5,'Regular + Philosopher stone, or crafted'],[6,'Crafted + Philosopher stone']].map(([k,tt])=>h('button',{class:r.lines.length===k?'on':'',title:tt,
      onclick:()=>{while(r.lines.length<k)r.lines.push({skill:null,locked:true});r.lines.length=k;upd()}},k+' lines')))),
-   h('label',{class:'pinl',title:'Always equipped'},h('input',{type:'checkbox',checked:!!r.pinned,onchange:e=>{r.pinned=e.target.checked;upd()}}),'Pin'),
+   h('label',{class:'pinl',title:'Must use: always equip this ring'},h('input',{type:'checkbox',checked:!!r.pinned,onchange:e=>{r.pinned=e.target.checked;upd()}}),'Must use'),
    h('button',{class:'del',title:'Delete ring',onclick:()=>{if(confirm('Delete ring '+(i+1)+'?')){S.rings=S.rings.filter(x=>x!==r);upd()}}},'\u00d7')),
   r.lines.map((l,k)=>{const used=r.lines.filter((_,m)=>m!==k).map(x=>x.skill).filter(Boolean);
    const btn=h('button',{class:'pickbtn',title:'Change skill',onclick:()=>openPick(btn,{options:act,used,current:l.skill||null,allowStat:true,onPick:n=>{l.skill=n;upd()}})},
@@ -560,7 +561,7 @@ function renderGoals(){
   const g=S.goals[s]=S.goals[s]||{};
   const tIn=h('input',{type:'number',min:1,max:99,value:g.target??'',placeholder:'-',onchange:e=>{g.target=e.target.value===''?null:Math.max(1,Math.min(99,+e.target.value));tIn.value=g.target??'';upd()}});
   const wIn=h('input',{type:'number',min:0,max:5,value:g.weight??'',placeholder:'auto',style:'width:48px',onchange:e=>{g.weight=e.target.value===''?null:Math.max(0,Math.min(5,Math.round(+e.target.value)));wIn.value=g.weight??'';upd()}});
-  const bIn=h('input',{type:'number',min:0,max:14,value:g.base??0,onchange:e=>{g.base=Math.max(0,Math.min(14,Math.round(+e.target.value||0)));bIn.value=g.base;upd()}});
+  const bIn=h('input',{type:'number',min:0,max:14,value:g.base??'',placeholder:String(S.baseAll||0),title:'Empty = use the base level for all skills',onchange:e=>{g.base=e.target.value===''?null:Math.max(0,Math.min(14,Math.round(+e.target.value||0)));bIn.value=g.base??'';upd()}});
   const fill=h('i'),txt=h('span',{class:'small dim'}),bar=h('div',{class:'bar'},fill,[8,12,16,20].map(t=>h('u',{style:'left:'+t/24*100+'%'})));
   const tm=h('u',{class:'t'});bar.append(tm);
   bars[s]={fill,txt,tm};
@@ -571,7 +572,8 @@ function renderGoals(){
   paintBar(s);
  }
 }
-function paintBar(s,total){const g=S.goals[s]||{},b=bars[s];if(!b)return;const t=total??(g.base||0);
+const effBase=g=>g.base??(S.baseAll||0);
+function paintBar(s,total){const g=S.goals[s]||{},b=bars[s];if(!b)return;const t=total??effBase(g);
  b.fill.style.width=Math.min(100,t/24*100)+'%';b.tm.style.display=g.target>0?'block':'none';b.tm.style.left=Math.min(100,(g.target||0)/24*100)+'%';
  b.txt.textContent=t+(g.target>0?' / '+g.target:'');b.txt.style.color=g.target>0&&t<g.target?'var(--bad)':'';}
 const paintBars=r=>{for(const s in bars)paintBar(s,r?r.totals.find(x=>x.skill===s).total:undefined)};
@@ -589,7 +591,7 @@ function miniCard(c){
  const[n,of]=ownedNo(c.id,c.slot),chg=c.skills.some(x=>x.l!==x.old);
  return h('div',{class:'mc'+(chg?' chg':''),style:'--c:'+SETS[c.set].color},
   h('div',{class:'mch'},cardArt(c.slot,c.set),h('div',{class:'mtt'},h('div',{class:'mct'},c.slot+' of '+SHORT[c.set]),
-   h('div',{class:'dim small'},(of>1?'Your card '+n+' of '+of:'Your card')+(c.mode==='pinned'?' \u00b7 pinned':''))),chg?h('span',{class:'badge2'},'Reroll levels'):null),
+   h('div',{class:'dim small'},(of>1?'Your card '+n+' of '+of:'Your card')+(c.mode==='pinned'?' \u00b7 must use':''))),chg?h('span',{class:'badge2'},'Reroll levels'):null),
   c.skills.map(x=>h('div',{class:'ml'+(x.l!==x.old?' chg':'')},skIcon(x.n),skName(x.n),lvBadge(x))));
 }
 function miniRing(g){
@@ -638,7 +640,8 @@ function showResults(res){
 }
 async function calculate(){
  const btn=$('go');btn.disabled=true;$('status').textContent='Calculating...';
- try{const res=await C.optimize(JSON.parse(JSON.stringify(S)),{chunkMs:12,onProgress:p=>{$('pbar').style.width=Math.round(p*100)+'%'}});
+ const st=JSON.parse(JSON.stringify(S));for(const k of[...D[S.class].a,...D[S.class].p]){const g=st.goals[k]=st.goals[k]||{};g.base=effBase(g)}
+ try{const res=await C.optimize(st,{chunkMs:12,onProgress:p=>{$('pbar').style.width=Math.round(p*100)+'%'}});
   if(res.error){$('status').textContent=res.error}else{showResults(res);$('status').textContent=res.evaluated.toLocaleString()+' setups checked'}}
  catch(e){$('status').textContent='Error: '+e.message;console.error(e)}
  btn.disabled=false;
@@ -647,7 +650,7 @@ async function calculate(){
 // ---- header / persistence ----
 function fullRender(){
  paintCls();renderInv();renderGoals();
- $('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
+ $('baseAll').value=S.baseAll||0;$('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
  lastRes=null;sel=-1;$('results').replaceChildren();$('warns').replaceChildren();$('pbar').style.width='0';$('status').textContent='';$('results').append(emptyHint());
 }
 const ICONS={"Gladiator":"https://metabot.gg/web/aion2/classes/gladiator.webp","Templar":"https://metabot.gg/web/aion2/classes/templar.webp","Assassin":"https://metabot.gg/web/aion2/classes/assassin.webp","Ranger":"https://metabot.gg/web/aion2/classes/ranger.webp","Sorcerer":"https://metabot.gg/web/aion2/classes/sorcerer.webp","Spiritmaster":"https://metabot.gg/web/aion2/classes/spiritmaster.webp","Cleric":"https://metabot.gg/web/aion2/classes/cleric.webp","Chanter":"https://metabot.gg/web/aion2/classes/chanter.webp","Brawler":"https://metabot.gg/web/aion2/classes/brawler.webp"};
@@ -656,6 +659,7 @@ $('clsBar').replaceChildren(...Object.keys(D).map(c=>h('button',{class:'cls','da
  ICONS[c]?h('img',{onerror:e=>e.target.replaceWith(h('i',{class:'mono'},c[0])),alt:'',referrerpolicy:'no-referrer',src:ICONS[c]}):h('i',{class:'mono'},c[0]),h('span',{},c))));
 $('reqSet').replaceChildren(h('option',{value:''},'(none)'),...Object.keys(SETS).map(s=>h('option',{value:s},s)));
 const setReq=()=>{const s=$('reqSet').value;S.requireSet=s?{set:s,pieces:+$('reqN').value}:null;$('reqN').disabled=!s;save()};
+$('baseAll').onchange=e=>{S.baseAll=Math.max(0,Math.min(14,Math.round(+e.target.value||0)));e.target.value=S.baseAll;save();renderGoals()};
 $('reqSet').onchange=setReq;$('reqN').onchange=setReq;
 $('addRing').onclick=()=>{S.rings.push({id:uid(),pinned:false,lines:[0,1,2,3].map(()=>({skill:null,locked:true}))});onInvChange()};
 $('go').onclick=calculate;
