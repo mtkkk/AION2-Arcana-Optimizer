@@ -1,0 +1,18 @@
+# AION2 Arcana Simulator — Progress
+
+Goal: single HTML file (three.js visuals) where the user picks 2 rings + 6 arcana cards (each with skills) for their class, playing the GLOBAL version of AION 2.
+
+## Phases
+- [x] 1. Create `C:\Claude\AION2` folder
+- [x] 2. Research arcana system mechanics + global vs KR/TW differences -> `research/01_arcana_system.md`
+- [x] 3. Research per-class card -> skill mapping -> `research/02_*.md`
+- [x] 4. Assemble `KNOWLEDGE_BASE.md`
+- [x] 5. Report findings to user; user corrected facts (KB section 0) and agreed design -> `DESIGN.md`
+- [x] 6. Build `arcana-simulator.html` per DESIGN.md (core exposed as `window.ArcanaCore`)
+- [x] 7. Browser-test limits, rings, optimizer (fixed: nested DOM children, unused ring lines being filled/counted as rerolls)
+- [x] 8. Round 2 (2026-12-17): Cinzel+Inter styling, class icon bar (metabot.gg icons, `research/class_icons.json`), game slot order Chalice/Parchment/Compass/Bell/Mirror/Scales, state saved to localStorage + URL hash (survives refresh)
+- [x] 9. Round 3: card/ring tiles (art, +5 badge, set select, Pin/Keep/Reroll segmented, clickable level pips), icon skill picker popover, actives orange / passives blue, icons from metabot (`research/images.json`, inlined as IMG)
+- [ ] 10. User checks round 3 in a real browser (preview pane blocks the three.js CDN) + feedback round
+
+## Resume point
+Check which `research/*.md` files exist; continue from the first unchecked phase.

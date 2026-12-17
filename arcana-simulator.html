@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AION 2 Arcana Optimizer (Global)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{--bg:#07060b;--panel:#120e19;--panel2:#18131f;--panel3:#201a2a;--line:#2a2236;--line2:#3b3149;--gold:#e2ba66;--gold2:#8e7038;--txt:#ece6da;--dim:#8d849e;--bad:#f06a5f;--good:#62d394;--hl:#ffd86b;--act:#f0a56f;--pas:#79b8f2;--r:12px;
+ --serif:Cinzel,'Trajan Pro',Georgia,serif;--sans:Inter,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;min-height:100vh;color:var(--txt);font:14px/1.45 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(1100px 600px at 75% -12%,#2b1d48 0,transparent 60%),radial-gradient(800px 500px at -5% 0,#1c1330 0,transparent 55%),var(--bg);background-attachment:fixed}
+::selection{background:#e2ba6640}
+header{padding:16px 24px 6px;border-bottom:1px solid var(--line);background:linear-gradient(#0c0a13,#0c0a1300)}
+header .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:700 24px var(--serif);letter-spacing:4px;text-transform:uppercase;background:linear-gradient(#fbe6b0,#b8873a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold2);border-radius:99px;padding:3px 10px}
+#clsBar{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.cls{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:96px;padding:12px 6px 10px;border-radius:14px;color:var(--dim);
+ background:linear-gradient(#1a1524,#100d17);border:1px solid var(--line)}
+.cls img,.cls .mono{width:52px;height:52px;object-fit:contain;filter:grayscale(.7) brightness(.75);transition:filter .2s,transform .2s}
+.cls .mono{display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold2);font:700 22px var(--serif);font-style:normal;color:var(--gold)}
+.cls span{font:600 10.5px var(--serif);letter-spacing:1.2px;text-transform:uppercase}
+.cls:hover:not(.on){border-color:var(--gold2);color:var(--txt);background:linear-gradient(#211a2d,#130f1b)}.cls:hover img{filter:none;transform:translateY(-2px)}
+.cls.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(#2d2139,#161120);box-shadow:inset 0 0 0 1px #e2ba6630,0 8px 26px -10px #e2ba6680}
+.cls.on img{filter:drop-shadow(0 0 10px #e2ba6690)}
+main{display:grid;grid-template-columns:minmax(420px,1.3fr) minmax(420px,1fr);gap:18px;padding:18px 24px 40px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.right{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+@media(max-width:1000px){.right{position:static;max-height:none}}
+section{background:linear-gradient(180deg,#15111f,#0f0c16);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 14px 34px -22px #000}
+h2{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:600 15px var(--serif);letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+h2 .dim{font-family:var(--sans);letter-spacing:0;text-transform:none;font-weight:400}
+button,select,input{font:500 13px var(--sans);color:var(--txt);background:var(--panel3);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;outline:none;transition:border-color .15s,background .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background:var(--panel3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9a45c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+select option{background:#1a1522}
+input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #e2ba661c}
+input[type=number]{width:58px;text-align:center;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{opacity:.35}
+input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;margin:0;vertical-align:-3px;cursor:pointer}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--gold2);background:#272034}button:disabled{opacity:.3;cursor:not-allowed}
+button.primary{font:700 14px var(--serif);letter-spacing:2.5px;text-transform:uppercase;padding:10px 30px;border:1px solid #f0cf86;color:#1d1405;background:linear-gradient(#f4d68e,#bf8d3c);box-shadow:0 8px 22px -10px #e2ba66b0}
+button.primary:hover:not(:disabled){background:linear-gradient(#fae3a8,#cc9a48);border-color:#fae3a8}
+button.ghost{background:transparent}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dim{color:var(--dim)}.small{font-size:12px}
+.slot{margin-bottom:16px}.slot:last-child{margin-bottom:0}
+.slot>.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:600 14px var(--serif);letter-spacing:1.5px;color:var(--gold)}
+.slot>.hd .dim{font:400 12px var(--sans);letter-spacing:0;margin-left:4px}
+.slot>.hd button{font-size:12px;padding:4px 10px}
+.ced,.red{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 16px;margin-bottom:8px;overflow:hidden}
+.ced::before,.red::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--gold2));box-shadow:0 0 14px var(--c,transparent)}
+.ced.bad,.red.bad{border-color:#f06a5f80}
+.ced .sk{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:10px 0 6px;align-items:center}
+.ced .sk select{width:100%;min-width:0}
+.step{display:flex;align-items:center;gap:2px;background:var(--panel3);border:1px solid var(--line2);border-radius:8px;padding:2px}
+.step button{border:0;background:transparent;width:26px;height:24px;padding:0;border-radius:6px;font-size:16px;line-height:1;color:var(--gold)}
+.step button:hover:not(:disabled){background:#e2ba661f}
+.step b{width:22px;text-align:center;color:var(--hl);font-weight:700}
+.err{color:var(--bad);font-size:12px}.ok{color:var(--good)}
+.line{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:6px;align-items:center}
+.line select{min-width:0}.lock{white-space:nowrap;color:var(--dim)}
+.red>.row{margin-bottom:4px}.red>.row b{font:600 14px var(--serif)!important;letter-spacing:1.5px}
+#addRing{margin-top:4px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{font-weight:600;color:var(--dim);text-align:left;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;padding:0 6px 8px}
+td{padding:6px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:#ffffff05}
+td:first-child{font-weight:500}
+.tag{font-size:9px;font-weight:700;letter-spacing:1px;padding:2px 5px;border-radius:4px;margin-left:4px;vertical-align:1px;border:0}
+.tag.a{color:var(--act);background:#f0a56f1c}.tag.p{color:var(--pas);background:#79b8f21c}
+.q{display:flex;gap:2px;flex-wrap:nowrap}.q button{padding:3px 5px;font-size:10.5px;border-radius:6px}
+td input[type=number]{width:46px;padding:5px 3px}td{white-space:nowrap}td:last-child{white-space:normal;width:34%}
+.bar{position:relative;height:8px;background:#0a0810;border:1px solid var(--line2);border-radius:99px;min-width:110px;margin-bottom:3px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a6526,var(--gold));border-radius:99px;transition:width .35s}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:1px;background:#5d5175}
+.bar u.t{width:2px;background:var(--good);box-shadow:0 0 6px var(--good)}
+#scene{height:420px;position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(circle at 50% 28%,#2a1e45,#08060d 75%);border:1px solid var(--gold2);box-shadow:0 18px 40px -24px #000,inset 0 0 60px #000a}
+#scene canvas{display:block;width:100%;height:100%}
+.noscene{padding:40px;text-align:center;color:var(--dim)}
+#tip{position:absolute;pointer-events:none;background:#0b0912ee;border:1px solid var(--gold2);padding:6px 10px;font-size:12px;border-radius:8px;display:none;white-space:pre;z-index:3;box-shadow:0 8px 20px #0008}
+.prog{height:6px;background:#0a0810;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6526,var(--gold))}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--panel2);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.res:hover{border-color:var(--gold2)}.res.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e2ba6638,0 10px 26px -14px #e2ba6680}
+.res .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.res .t b{font:700 15px var(--serif)}
+.chip{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:2px 10px;margin:8px 5px 0 0;font-size:11.5px;font-weight:500}
+.chip.met{border-color:#62d39488;color:var(--good);background:#62d39410}.chip.miss{border-color:#f06a5f88;color:var(--bad);background:#f06a5f10}
+.hl{color:var(--hl);font-weight:600}
+.warn{color:#eab558;font-size:12px;margin-top:8px}
+.cl{font-size:12.5px;margin:3px 0}.cl b{color:var(--gold);font:600 10.5px var(--serif);letter-spacing:1.2px;text-transform:uppercase;display:inline-block;min-width:84px}
+.slot>.hd .cnt{font:500 11px var(--sans);letter-spacing:0;color:var(--dim);border:1px solid var(--line2);border-radius:99px;padding:1px 8px}
+.agrid,#rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+#rings{margin-bottom:10px}
+.acard,.ring{position:relative;background:linear-gradient(180deg,#1d1727,#131018);border:1px solid var(--line2);border-radius:12px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 1px 0 #ffffff08,0 8px 20px -14px #000}
+.acard::before{content:'';position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:0 0 3px 3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.acard.pinned,.ring.pinned{border-color:var(--gold2);box-shadow:inset 0 0 0 1px #e2ba6630}
+.acard.bad,.ring.bad{border-color:#f06a5f99}
+.ahead,.rhead{display:flex;gap:10px;align-items:center}
+.artw{position:relative;flex:0 0 auto}
+.art{width:54px;height:54px;border-radius:9px;object-fit:cover;border:1px solid var(--c);display:block;background:#0c0a12}
+.art.fb{display:grid;place-items:center;font:700 24px var(--serif);color:var(--c);background:radial-gradient(circle at 50% 35%,#2e2340,#0c0a12)}
+.plus{position:absolute;left:-5px;top:-6px;font:700 10px var(--sans);background:#0b0912;border:1px solid var(--gold2);color:var(--gold);border-radius:5px;padding:0 4px}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.nm{font:700 14px var(--serif);color:var(--c,var(--gold));letter-spacing:.6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setsel{padding:3px 24px 3px 8px;font-size:11.5px;max-width:100%;background-position:right 8px center}
+.del{align-self:flex-start;border:0!important;background:transparent!important;color:var(--dim);font-size:20px;line-height:1;padding:0 6px}
+.del:hover:not(:disabled){color:var(--bad)}
+.skills{display:flex;flex-direction:column;gap:4px}
+.srow,.rline{display:grid;align-items:center;gap:8px;background:#0e0b13;border:1px solid var(--line);border-radius:9px;padding:3px 7px 3px 3px}
+.srow{grid-template-columns:minmax(0,1fr) auto 20px;gap:6px}
+.agrid .addc:only-child{min-height:48px;grid-column:1/-1;flex-direction:row;gap:8px}.agrid .addc:only-child span{font-size:20px}.rline{grid-template-columns:minmax(0,1fr) auto}
+.pickbtn{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:transparent;padding:2px;border-radius:7px;text-align:left}
+.pickbtn:hover:not(:disabled){background:#ffffff0a}
+.pickbtn .snm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.car{flex:0 0 auto;border:4px solid transparent;border-top:5px solid var(--dim);margin-top:5px;opacity:0;transition:opacity .15s}
+.pickbtn:hover .car{opacity:1}
+.sic{width:28px;height:28px;border-radius:7px;flex:0 0 auto;object-fit:cover;border:1.5px solid var(--act);background:#0c0a12;display:block}
+.sic.p{border-color:var(--pas);border-radius:50%}
+.sic.fb{display:grid;place-items:center;font:700 10px var(--sans);font-style:normal;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 55% 38%),hsl(var(--h) 50% 18%))}
+.sic.st{border-color:var(--line2);background:#1a1522;color:var(--dim)}
+.snm{font-weight:600}.snm.a{color:var(--act)}.snm.p{color:var(--pas)}.snm.chg{background:#ffd86b22;border-radius:4px;padding:0 3px;text-decoration:underline #ffd86b88}
+.skl{display:inline-flex;align-items:center;gap:8px}.skl .sic{width:22px;height:22px}
+.pips{display:flex;gap:2px}
+.pip{width:12px;height:9px;padding:0!important;border:0!important;border-radius:2px;background:#2a2337!important;transform:skewX(-18deg)}
+.pip.on{background:var(--gold)!important;box-shadow:0 0 6px #e2ba6660}
+.pip:hover:not(:disabled){background:#e2ba66aa!important}
+.pip:disabled{opacity:.3}
+.lvn{font-size:12px;color:var(--hl);text-align:right}
+.afoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.seg{display:inline-flex;background:#0e0b13;border:1px solid var(--line2);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;padding:3px 11px;font-size:11.5px;border-radius:6px;color:var(--dim)}
+.seg button:hover:not(:disabled){background:#ffffff0a;color:var(--txt)}
+.seg button.on{background:linear-gradient(#3b2e4b,#291f35);color:var(--gold);box-shadow:inset 0 0 0 1px #e2ba6648}
+.seg.sm button{padding:2px 7px;font-size:11px}
+.addc{min-height:150px;border:1.5px dashed var(--line2);background:transparent;border-radius:12px;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px var(--serif);letter-spacing:1px}
+.addc span{font:300 30px var(--sans);color:var(--gold2)}
+.addc:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:#e2ba660a}
+.rico{width:46px;height:46px;border-radius:50%;flex:0 0 auto;background:radial-gradient(circle,#0000 50%,#f4d68e 53%,#8e7038 62%,#0000 65%),radial-gradient(circle at 50% 17%,#79b8f2 0 8%,#0000 10%)}
+.pinl{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim);cursor:pointer;align-self:flex-start;margin-top:4px}
+.rline.open{border-style:dashed;border-color:#62d39470}
+.lk{border:0!important;padding:3px 9px;font-size:11px;border-radius:6px;background:#1f1a29!important;color:var(--gold)}
+.rline.open .lk{color:var(--good)}
+.pick{position:fixed;z-index:50;max-height:380px;overflow:auto;background:#16111f;border:1px solid var(--gold2);border-radius:11px;padding:6px;box-shadow:0 18px 44px #000d;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.pick .grp{font:600 10px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);padding:7px 8px 4px}
+.pick .opt{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;padding:5px 8px;border-radius:7px;text-align:left}
+.pick .opt:hover:not(:disabled){background:#ffffff0e}
+.pick .opt.cur{background:#e2ba6616;box-shadow:inset 0 0 0 1px #e2ba6648}
+.pick .opt:disabled{opacity:.3}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Arcana Optimizer</h1><span class="badge">AION 2 &middot; Global</span><span style="flex:1"></span>
+  <button id="exp">Export JSON</button><button id="imp">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden>
+  <button id="clr" class="ghost">Clear class data</button></div>
+  <nav id="clsBar" aria-label="Class"></nav>
+</header>
+<main>
+  <div class="col">
+    <section><h2>Cards <span class="dim small">(unique +5, 4 skills, levels 1-4, total 9)</span></h2><div id="cards"></div></section>
+    <section><h2>Rings <span class="dim small">(active skills only, no repeats)</span></h2><div id="rings"></div><button id="addRing">+ Add ring</button></section>
+    <section><h2>Goals</h2>
+      <div class="row small" style="margin-bottom:6px">Require set <select id="reqSet"></select> <select id="reqN"><option value="2">2pc</option><option value="4">4pc</option></select>
+        <span class="dim">Base = skill points + Daevanion (0-14). Weight blank = auto (1 with target, else 0).</span></div>
+      <table><thead><tr><th>Skill</th><th>Base</th><th>Target</th><th>Wt</th><th>Level (ticks 8/12/16/20)</th></tr></thead><tbody id="goals"></tbody></table>
+    </section>
+  </div>
+  <div class="col right">
+    <div id="scene"><div id="tip"></div></div>
+    <section>
+      <div class="row"><button class="primary" id="go">Calculate</button><span id="status" class="dim small"></span></div>
+      <div class="prog"><i id="pbar"></i></div>
+      <div id="warns"></div><div id="results"></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+//==DATA==
+const DATA={"Gladiator":{"a":["Keen Strike","Leaping Slam","Overhead Slam","Ankle Slice","Aerial Snare","Ruinous Blow","Rending Blow","Mocking Blade","Rush Strike","Crushing Wave","Sword Aura Rampage","Defiance"],"p":["Survival Stance","Blood Absorption","Attack Preparation","Destructive Impulse","Survival Willpower","Protection Armor","Identify Weakness","Impact Hit","Experienced Counterstrike","Murderous Burst"],"P":{"Parchment":["Keen Strike","Leaping Slam","Overhead Slam","Ankle Slice","Aerial Snare","Ruinous Blow"],"Compass":["Rending Blow","Mocking Blade","Rush Strike","Crushing Wave","Sword Aura Rampage","Defiance"],"Bell":["Survival Stance","Blood Absorption","Attack Preparation","Destructive Impulse","Survival Willpower"],"Mirror":["Protection Armor","Identify Weakness","Impact Hit","Experienced Counterstrike","Murderous Burst"]}},"Templar":{"a":["Vicious Strike","Poach","Annihilate","Judgment","Debilitating Smash","Punishment","Pummel","Shield Smite","Shield Rush","Warding Strike","Flash Rampage","Defiance"],"p":["Enhance Health","Punishing Benediction","Guarding Seal","Insulting Roar","Fury","Warding Shield","Ironclad Defense","Impact Hit","Survival Willpower","Block Pain"],"P":{"Parchment":["Vicious Strike","Poach","Annihilate","Judgment","Debilitating Smash","Punishment"],"Compass":["Pummel","Shield Smite","Shield Rush","Warding Strike","Flash Rampage","Defiance"],"Bell":["Enhance Health","Punishing Benediction","Guarding Seal","Insulting Roar","Fury"],"Mirror":["Warding Shield","Ironclad Defense","Impact Hit","Survival Willpower","Block Pain"]}},"Assassin":{"a":["Quick Slice","Shadowstrike","Heart Gore","Whirlwind Slice","Shadow Fall","Insignia Explosion","Ambush","Savage Roar","Infiltrate","Flash Slice","Storm Rampage","Defiance"],"p":["Heightened Sixth Sense","Apply Poison","Assault Stance","Ambush Stance","Revitalization Contract","Exploit Weakness","Rear Smite","Impact Hit","Defense Break","Determination"],"P":{"Parchment":["Quick Slice","Shadowstrike","Heart Gore","Whirlwind Slice","Shadow Fall","Insignia Explosion"],"Compass":["Ambush","Savage Roar","Infiltrate","Flash Slice","Storm Rampage","Defiance"],"Bell":["Heightened Sixth Sense","Apply Poison","Assault Stance","Ambush Stance","Revitalization Contract"],"Mirror":["Exploit Weakness","Rear Smite","Impact Hit","Defense Break","Determination"]}},"Ranger":{"a":["Snipe","Snare Shot","Drill Dart","Burst Arrow","Explosion Trap","Tempest Shot","Deadshot","Marking Shot","Suppressing Arrow","Gale Arrow","Arrow Scattershot","Defiance"],"p":["Vigilant Eye","Wind Vigor","Hunter's Resolve","Rooting Eye","Revitalization Contract","Concentrated Fire","Focused Eye","Unyielding Resolve","Melee Fire","Hunter's Soul"],"P":{"Parchment":["Snipe","Snare Shot","Drill Dart","Burst Arrow","Explosion Trap","Tempest Shot"],"Compass":["Deadshot","Marking Shot","Suppressing Arrow","Gale Arrow","Arrow Scattershot","Defiance"],"Bell":["Vigilant Eye","Wind Vigor","Hunter's Resolve","Rooting Eye","Revitalization Contract"],"Mirror":["Concentrated Fire","Focused Eye","Unyielding Resolve","Melee Fire","Hunter's Soul"]}},"Sorcerer":{"a":["Flame Arrow","Firestorm","Blaze","Frost Burst","Wish of Concentration","Hellfire","Ice Chain","Bittercold Wind","Frost","Winter's Shackles","Flame Scattershot","Defiance"],"p":["Fire Mark","Cold Snap","Robe of Cold","Grace of Resistance","Revitalization Contract","Robe of Earth","Robe of Flame","Absorb Essence","Grace of Enhancement","Vitality Evaporation"],"P":{"Parchment":["Flame Arrow","Firestorm","Blaze","Frost Burst","Wish of Concentration","Hellfire"],"Compass":["Ice Chain","Bittercold Wind","Frost","Winter's Shackles","Flame Scattershot","Defiance"],"Bell":["Fire Mark","Cold Snap","Robe of Cold","Grace of Resistance","Revitalization Contract"],"Mirror":["Robe of Earth","Robe of Flame","Absorb Essence","Grace of Enhancement","Vitality Evaporation"]}},"Spiritmaster":{"a":["Cold Shock","Summon: Fire Spirit","Jointstrike: Curse","Summon: Earth Spirit","Dimensional Control","Elemental Fusion","Combustion","Summon: Water Spirit","Soul's Cry","Summon: Wind Spirit","Rapid Scattershot","Defiance"],"p":["Spirit Strike","Spirit's Descent","Spirit Revitalization","Spirit Communion","Element Unification","Spirit Protection","Corrode","Mental Focus","Consecutive Countercurrent","Revitalization Contract"],"P":{"Parchment":["Cold Shock","Summon: Fire Spirit","Jointstrike: Curse","Summon: Earth Spirit","Dimensional Control","Elemental Fusion"],"Compass":["Combustion","Summon: Water Spirit","Soul's Cry","Summon: Wind Spirit","Rapid Scattershot","Defiance"],"Bell":["Spirit Strike","Spirit's Descent","Spirit Revitalization","Spirit Communion","Element Unification"],"Mirror":["Spirit Protection","Corrode","Mental Focus","Consecutive Countercurrent","Revitalization Contract"]}},"Cleric":{"a":["Earth's Retribution","Debilitating Mark","Chain of Torment","Condemnation","Radiant Recovery","Bolt","Judgment Thunder","Divine Aura","Light of Regeneration","Healing Light","Lightning Strike Scattershot","Defiance"],"p":["Warm Benediction","Empyrean Lord's Grace","Immortal Veil","Prayer of Concentration","Survival Willpower","Empyrean Lords' Benediction","Healing Enhancement","Heal Block","Radiant Benediction","Earth's Grace"],"P":{"Parchment":["Earth's Retribution","Debilitating Mark","Chain of Torment","Condemnation","Radiant Recovery","Bolt"],"Compass":["Judgment Thunder","Divine Aura","Light of Regeneration","Healing Light","Lightning Strike Scattershot","Defiance"],"Bell":["Warm Benediction","Empyrean Lord's Grace","Immortal Veil","Prayer of Concentration","Survival Willpower"],"Mirror":["Empyrean Lords' Benediction","Healing Enhancement","Heal Block","Radiant Benediction","Earth's Grace"]}},"Chanter":{"a":["Onslaught","Rushing Smash","Wave Blow","Heat Wave Blow","Dark Crush","Spinning Strike","Incandescent Blow","Impactful Crush","Tremor Crush","Recuperation","Gust Rampage","Defiance"],"p":["Blessing of Life","Protection Circle","Attack Preparation","Raging Spell","Survival Willpower","Crossguard","Inspiring Spell","Impact Hit","Earth's Promise","Wind's Promise"],"P":{"Parchment":["Onslaught","Rushing Smash","Wave Blow","Heat Wave Blow","Dark Crush","Spinning Strike"],"Compass":["Incandescent Blow","Impactful Crush","Tremor Crush","Recuperation","Gust Rampage","Defiance"],"Bell":["Blessing of Life","Protection Circle","Attack Preparation","Raging Spell","Survival Willpower"],"Mirror":["Crossguard","Inspiring Spell","Impact Hit","Earth's Promise","Wind's Promise"]}},"Brawler":{"a":["Combo Strike","Rampage","Chain Fist","Spinning Kick","Explosive Fist","Ascending Strike","Flying Kick","Gale Strike","Typhoon Barrage","Ground Slam","Iron Mountain Charge","Defiance"],"p":["Mind Shift","Frontal Breakthrough","Rampage Amplification","Impact Blow","Revitalization Contract","Hold the Line","Intimidation","Impact Hit","Colossal Rage","Lightweight"],"P":{"Parchment":["Combo Strike","Rampage","Chain Fist","Spinning Kick","Explosive Fist","Ascending Strike"],"Compass":["Flying Kick","Gale Strike","Typhoon Barrage","Ground Slam","Iron Mountain Charge","Defiance"],"Bell":["Mind Shift","Frontal Breakthrough","Rampage Amplification","Impact Blow","Revitalization Contract"],"Mirror":["Hold the Line","Intimidation","Impact Hit","Colossal Rage","Lightweight"]}}};
+//==CORE==
+const ArcanaCore=(()=>{
+const SLOTS=['Chalice','Parchment','Compass','Bell','Mirror','Scales'];
+const SETS={
+ 'Magic Armor':{color:'#4a8fe8',b2:'1,500 MP when MP <= 20%',b4:'+1,000 PvE Def while MP >= 50%'},
+ 'Primal Vigor':{color:'#e8604a',b2:'+60 PvE Atk while HP >= 70%',b4:'+150 PvE Atk while HP >= 70%'},
+ 'Indomitable Dedication':{color:'#c9a43e',b2:'+5% PvP damage tolerance',b4:'+50% PvP tolerance 5s on CC, +1,000 crit resist'},
+ 'Punishing Overture':{color:'#a257e0',b2:'+5% PvE damage tolerance',b4:'+100 PvE Atk, +5% boss damage'},
+ 'Protected Soul':{color:'#4fc9a0',b2:'+5% restoration',b4:'+10% status resist, 10k shield at 30% HP'}};
+const MODES=['pinned','keep','reroll'];
+const VT=10000,VN=100,EPS=1,BIG=1000;
+const pool=(cls,slot)=>{const d=DATA[cls];if(!d)return[];return slot==='Chalice'||slot==='Scales'?d.a.concat(d.p):(d.P[slot]||[])};
+const isStat=s=>s===null||s===undefined||s==='';
+function validateCard(card,cls){
+ const e=[];if(!card||typeof card!=='object')return['Not a card'];
+ if(!SLOTS.includes(card.slot))e.push('Unknown slot');
+ if(!SETS[card.set])e.push('Unknown set');
+ if(card.mode!==undefined&&!MODES.includes(card.mode))e.push('Unknown mode');
+ const sk=card.skills;if(!Array.isArray(sk)||sk.length!==4){e.push('Needs exactly 4 skills');return e}
+ const p=pool(cls,card.slot),seen=new Set();let sum=0;
+ for(const x of sk){
+  if(!x||!p.includes(x.n))e.push('Skill "'+(x&&x.n)+'" not in '+card.slot+' pool');
+  else if(seen.has(x.n))e.push('Duplicate skill '+x.n);else seen.add(x.n);
+  if(!x||!Number.isInteger(x.l)||x.l<1||x.l>4)e.push('Level must be an integer 1-4'+(x?' ('+x.n+')':''));else sum+=x.l;}
+ if(sum!==9)e.push('Levels sum to '+sum+', must be 9');
+ return e;
+}
+function validateRing(ring,cls){
+ const e=[],d=DATA[cls];if(!ring||!Array.isArray(ring.lines))return['Not a ring'];
+ const n=ring.lines.length;if(n<4||n>6)e.push('Ring needs 4 to 6 lines');
+ const seen=new Set();
+ for(const l of ring.lines){const s=l&&l.skill;if(isStat(s))continue;
+  if(!d||!d.a.includes(s))e.push('"'+s+'" is not an active skill');
+  else if(seen.has(s))e.push('Duplicate skill '+s);else seen.add(s);}
+ return e;
+}
+function prepare(state){
+ const cls=state&&state.class,d=DATA[cls];if(!d)return{error:'Unknown class'};
+ const names=d.a.concat(d.p),n=names.length,idx={};names.forEach((s,i)=>idx[s]=i);
+ const ctx={cls,names,n,idx,nAct:d.a.length,warnings:[],invalid:[],F:new Int32Array(n),base:[],tgt:[],W:[],vw:[]};
+ const g=state.goals||{};
+ names.forEach((s,i)=>{const x=g[s]||{};
+  ctx.base[i]=Math.max(0,Math.min(14,Math.floor(Number(x.base)||0)));
+  const t=Number(x.target);ctx.tgt[i]=(x.target===null||x.target===undefined||x.target===''||!(t>0))?-1:Math.min(99,Math.floor(t));
+  const wr=(x.weight===null||x.weight===undefined||x.weight==='')?(ctx.tgt[i]>=0?1:0):Math.max(0,Math.min(5,Number(x.weight)||0));
+  ctx.W[i]=ctx.tgt[i]>=0?Math.max(wr,1):wr;ctx.vw[i]=ctx.W[i]*(ctx.tgt[i]>=0?1000:1);});
+ const bySlot=SLOTS.map(()=>[]);
+ for(const c of state.cards||[]){
+  const er=validateCard(c,cls);if(er.length){ctx.invalid.push(c.id);continue}
+  const mode=c.mode||'keep';
+  bySlot[SLOTS.indexOf(c.slot)].push({id:c.id,slot:c.slot,set:c.set,mode,ref:c,sk:c.skills.map(x=>idx[x.n]),lv:c.skills.map(x=>x.l)});}
+ ctx.slotOpts=bySlot.map(list=>{
+  const pin=list.filter(o=>o.mode==='pinned');const o=(pin.length?pin:list).slice();
+  const hv=x=>x.sk.reduce((a,s,k)=>a+(x.mode==='reroll'?2.25:x.lv[k])*ctx.vw[s],0);
+  o.sort((a,b)=>hv(b)-hv(a));return o.length?o:[null]});
+ const ro=[];
+ for(const r of state.rings||[]){
+  const er=validateRing(r,cls);if(er.length){ctx.invalid.push(r.id);continue}
+  const o={id:r.id,pinned:!!r.pinned,ref:r,lines:r.lines.map(l=>({s:isStat(l.skill)?-1:idx[l.skill],locked:!!l.locked})),locked:[],lockedSet:{},cur:{},U:0};
+  for(const l of o.lines){if(l.locked){if(l.s>=0){o.locked.push(l.s);o.lockedSet[l.s]=1}}else{o.U++;if(l.s>=0)o.cur[l.s]=1}}
+  ro.push(o);}
+ ctx.ringOpts=ro;
+ let pin=ro.map((o,i)=>o.pinned?i:-1).filter(i=>i>=0);
+ if(pin.length>2){ctx.warnings.push('More than 2 pinned rings; only the first 2 are forced.');pin=pin.slice(0,2)}
+ const k=Math.min(2,ro.length),pairs=[];
+ const comb=(st,cur)=>{if(cur.length===k){if(pin.every(p=>cur.includes(p)))pairs.push(cur.slice());return}
+  for(let i=st;i<ro.length;i++){cur.push(i);comb(i+1,cur);cur.pop()}};
+ comb(0,[]);ctx.pairs=pairs.length?pairs:[[]];
+ const rq=state.requireSet;ctx.req=rq&&SETS[rq.set]?{set:rq.set,pieces:rq.pieces===4?4:2}:null;
+ if(ctx.invalid.length)ctx.warnings.push(ctx.invalid.length+' incomplete/invalid item(s) left out of the calculation.');
+ return ctx;
+}
+// ---- min-cost flow (successive shortest paths, SPFA) ----
+const MAXE=700,MAXN=48,Q=MAXN+2;
+const eTo=new Int32Array(MAXE),eCap=new Int32Array(MAXE),eCost=new Float64Array(MAXE),eNext=new Int32Array(MAXE),eChg=new Uint8Array(MAXE),head=new Int32Array(MAXN);
+const dist=new Float64Array(MAXN),inq=new Uint8Array(MAXN),prevE=new Int32Array(MAXN),queue=new Int32Array(Q);
+let ec=0,nn=0;
+function gReset(k){nn=k;ec=0;head.fill(-1,0,k)}
+function addE(u,v,cap,cost,chg){
+ eTo[ec]=v;eCap[ec]=cap;eCost[ec]=cost;eChg[ec]=chg?1:0;eNext[ec]=head[u];head[u]=ec++;
+ eTo[ec]=u;eCap[ec]=0;eCost[ec]=-cost;eChg[ec]=0;eNext[ec]=head[v];head[v]=ec++;return ec-2}
+function mcf(s,t){
+ for(;;){
+  dist.fill(Infinity,0,nn);prevE.fill(-1,0,nn);inq.fill(0,0,nn);
+  let qh=0,qt=0,qs=1;queue[qt++]=s;dist[s]=0;inq[s]=1;
+  while(qs){const u=queue[qh];qh=(qh+1)%Q;qs--;inq[u]=0;
+   for(let e=head[u];e>=0;e=eNext[e]){if(eCap[e]>0){const v=eTo[e],nd=dist[u]+eCost[e];
+    if(nd<dist[v]){dist[v]=nd;prevE[v]=e;if(!inq[v]){inq[v]=1;queue[qt]=v;qt=(qt+1)%Q;qs++}}}}}
+  if(!(dist[t]<-1e-9))return;
+  let f=1e9;for(let v=t;v!==s;v=eTo[prevE[v]^1])f=Math.min(f,eCap[prevE[v]]);
+  for(let v=t;v!==s;v=eTo[prevE[v]^1]){eCap[prevE[v]]-=f;eCap[prevE[v]^1]+=f}
+ }
+}
+// F = fixed totals per skill; cards/rings = chosen option objects. Returns extra points per skill and change count.
+function allocate(ctx,cards,rings,F,wantMap){
+ const n=ctx.n,add=new Int32Array(n);let units=0;
+ for(const c of cards)if(c.mode==='reroll')units+=5;
+ for(const r of rings)units+=r.U;
+ if(!units)return{add,chg:0,cardLv:[],ringSk:[]};
+ gReset(2+n+cards.length+rings.length);
+ const cardE=[],ringE=[];
+ cards.forEach((c,ci)=>{
+  if(c.mode!=='reroll'){cardE.push(null);return}
+  const node=2+n+ci,es=[];addE(0,node,5,0,0);
+  for(let k=0;k<4;k++){const e0=c.lv[k]-1;
+   es.push([e0>0?addE(node,2+c.sk[k],e0,-EPS,0):-1,3-e0>0?addE(node,2+c.sk[k],3-e0,0,1):-1])}
+  cardE.push(es)});
+ rings.forEach((r,ri)=>{
+  if(!r.U){ringE.push(null);return}
+  const node=2+n+cards.length+ri,m=[];addE(0,node,r.U,0,0);
+  for(let s=0;s<ctx.nAct;s++){if(r.lockedSet[s])continue;const same=r.cur[s]?1:0;m.push([s,addE(node,2+s,1,same?-EPS:0,!same)])}
+  ringE.push(m)});
+ for(let s=0;s<n;s++){const tg=ctx.tgt[s],w=ctx.W[s];
+  if(tg>=0){const need=tg-F[s];if(need>0)addE(2+s,1,need,-VT*w,0);addE(2+s,1,BIG,0,0)}else addE(2+s,1,BIG,-VN*w,0)}
+ mcf(0,1);
+ let chg=0;
+ for(let e=0;e<ec;e+=2){if(eTo[e]===1)add[eTo[e^1]-2]+=eCap[e^1];if(eChg[e])chg+=eCap[e^1]}
+ const fl=e=>e<0?0:eCap[e^1];
+ const out={add,chg,cardLv:[],ringSk:[]};
+ if(wantMap){
+  cardE.forEach(es=>out.cardLv.push(es?es.map(([a,b])=>1+fl(a)+fl(b)):null));
+  ringE.forEach(m=>out.ringSk.push(m?m.filter(([,e])=>eCap[e^1]>0).map(x=>x[0]):null))}
+ return out;
+}
+function gather(ctx,ch){
+ const F=ctx.F;for(let i=0;i<ctx.n;i++)F[i]=ctx.base[i];
+ const cards=[],setCnt={};
+ for(let j=0;j<6;j++){const o=ctx.slotOpts[j][ch[j]];if(!o)continue;cards.push(o);setCnt[o.set]=(setCnt[o.set]||0)+1;
+  for(let k=0;k<4;k++)F[o.sk[k]]+=o.mode==='reroll'?1:o.lv[k]}
+ const rings=ctx.pairs[ch[6]].map(i=>ctx.ringOpts[i]);
+ for(const r of rings)for(const s of r.locked)F[s]+=1;
+ const short=ctx.req?Math.max(0,ctx.req.pieces-(setCnt[ctx.req.set]||0)):0;
+ return{F,cards,rings,setCnt,short};
+}
+function score(ctx,tot){
+ let def=0,sc=0;
+ for(let s=0;s<ctx.n;s++){const t=tot[s],tg=ctx.tgt[s],w=ctx.W[s];
+  if(tg>=0&&t<tg)def+=w*(tg-t);if(w)sc+=w*(tg>=0?Math.min(t,tg):t)}
+ return[def,sc];
+}
+function evalChoice(ctx,ch){
+ const g=gather(ctx,ch);if(g.short)return{bad:true,def:1e9+g.short,chg:0,score:0};
+ const al=allocate(ctx,g.cards,g.rings,g.F,false),tot=g.F.map((v,i)=>v+al.add[i]);
+ const[def,sc]=score(ctx,tot);return{def,chg:al.chg,score:sc};
+}
+const cmp=(a,b)=>a.def-b.def||a.chg-b.chg||b.score-a.score;
+function explain(ctx,ch){
+ const g=gather(ctx,ch),al=allocate(ctx,g.cards,g.rings,g.F,true);
+ const cards=[];let ci=0;
+ SLOTS.forEach((slot,j)=>{const o=ctx.slotOpts[j][ch[j]];if(!o){cards.push({slot,id:null});return}
+  const nl=al.cardLv[ci++]||o.lv;
+  cards.push({slot,id:o.id,set:o.set,mode:o.mode,skills:o.sk.map((s,k)=>({n:ctx.names[s],l:nl[k],old:o.lv[k]})),moved:nl.reduce((a,l,k)=>a+Math.max(0,l-o.lv[k]),0)})});
+ const rings=g.rings.map((r,ri)=>{
+  const asg=al.ringSk[ri]||[],keep=asg.filter(s=>r.cur[s]),rest=asg.filter(s=>!r.cur[s]).sort((a,b)=>a-b);
+  let moved=0;
+  const lines=r.lines.map(l=>{if(l.locked)return{skill:l.s>=0?ctx.names[l.s]:null,locked:true,changed:false};
+   let s=l.s>=0&&keep.includes(l.s)?l.s:(rest.length?rest.shift():l.s);const ch=s!==l.s;if(ch)moved++;
+   return{skill:s>=0?ctx.names[s]:null,locked:false,changed:ch}});
+  return{id:r.id,lines,rerolled:moved}});
+ const tot=ctx.base.slice(),parts=ctx.names.map(()=>({c:0,r:0}));
+ for(const c of cards)if(c.id)for(const x of c.skills){tot[ctx.idx[x.n]]+=x.l;parts[ctx.idx[x.n]].c+=x.l}
+ for(const r of rings)for(const l of r.lines)if(l.skill){tot[ctx.idx[l.skill]]++;parts[ctx.idx[l.skill]].r++}
+ const[def,sc]=score(ctx,tot);
+ const bonuses=[];for(const[s,c]of Object.entries(g.setCnt)){if(c>=2)bonuses.push({set:s,pieces:2});if(c>=4)bonuses.push({set:s,pieces:4})}
+ return{choice:ch.slice(),cards,rings,
+  totals:ctx.names.map((s,i)=>({skill:s,type:i<ctx.nAct?'active':'passive',base:ctx.base[i],card:parts[i].c,ring:parts[i].r,total:tot[i],target:ctx.tgt[i]>=0?ctx.tgt[i]:null,weight:ctx.W[i]})),
+  sets:g.setCnt,bonuses,deficit:def,changes:cards.reduce((a,c)=>a+(c.moved||0),0)+rings.reduce((a,r)=>a+r.rerolled,0),score:sc,reached:def===0};
+}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function* run(ctx,opts){
+ const maxEx=opts.maxExhaustive||200000,topN=opts.top||10,maxEv=opts.maxEvals||40000,maxRs=opts.restarts||40;
+ const sizes=[...ctx.slotOpts.map(o=>o.length),ctx.pairs.length],total=sizes.reduce((a,b)=>a*b,1),approx=total>maxEx;
+ const top=[];let ev=0,tick=0;
+ const insert=r=>{if(r.bad)return;if(top.length>=topN&&cmp(r,top[top.length-1])>=0)return;
+  let i=top.length;while(i>0&&cmp(r,top[i-1])<0)i--;top.splice(i,0,r);if(top.length>topN)top.pop()};
+ if(!approx){
+  const ch=sizes.map(()=>0);
+  for(;;){const r=evalChoice(ctx,ch);r.ch=ch.slice();ev++;insert(r);
+   if((++tick&127)===0)yield ev/total;
+   let j=0;while(j<7&&++ch[j]>=sizes[j]){ch[j]=0;j++}if(j===7)break}
+ }else{
+  const seen=new Map(),rand=rng(opts.seed||12345);
+  const look=ch=>{const k=ch.join();let r=seen.get(k);if(!r){r=evalChoice(ctx,ch);r.ch=ch.slice();seen.set(k,r);ev++;insert(r)}return r};
+  for(let rs=0;rs<maxRs&&ev<maxEv;rs++){
+   let cur=sizes.map(s=>rs===0?0:Math.floor(rand()*s)),cr=look(cur);
+   for(;;){let best=null;
+    for(let j=0;j<7;j++)for(let o=0;o<sizes[j];o++){if(o===cur[j])continue;
+     const cand=cur.slice();cand[j]=o;const r=look(cand);if(cmp(r,best||cr)<0)best=r;
+     if((++tick&127)===0)yield Math.min(1,ev/maxEv)}
+    if(!best)break;cur=best.ch;cr=best}}
+ }
+ return{results:top.map(r=>explain(ctx,r.ch)),approximate:approx,total,evaluated:ev,warnings:ctx.warnings.slice(),
+  anyReached:top.length>0&&top[0].def===0};
+}
+function optimizeSync(state,opts={}){
+ const ctx=prepare(state);if(ctx.error)return{error:ctx.error,results:[]};
+ const g=run(ctx,opts);let r;while(!(r=g.next()).done);return r.value;
+}
+function optimize(state,opts={}){
+ return new Promise(res=>{
+  const ctx=prepare(state);if(ctx.error)return res({error:ctx.error,results:[]});
+  const g=run(ctx,opts),ms=opts.chunkMs||12,now=()=>(typeof performance!=='undefined'?performance.now():Date.now());
+  const step=()=>{const t0=now();let r;
+   do{r=g.next()}while(!r.done&&now()-t0<ms);
+   if(r.done){opts.onProgress&&opts.onProgress(1);res(r.value)}else{opts.onProgress&&opts.onProgress(r.value);setTimeout(step,0)}};
+  step();});
+}
+const defaultState=cls=>({class:cls,cards:[],rings:[],goals:{},requireSet:null});
+return{DATA,SLOTS,SETS,MODES,pool,validateCard,validateRing,prepare,allocate,evalChoice,explain,optimize,optimizeSync,defaultState};
+})();
+window.ArcanaCore=ArcanaCore;
+//==CORE-END==
+
+// ================= UI =================
+const C=ArcanaCore,{SLOTS,SETS,DATA:D}=C;
+const $=id=>document.getElementById(id);
+const h=(t,a={},...c)=>{const e=document.createElement(t);let val;
+ for(const[k,v]of Object.entries(a)){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+  else if(k==='value')val=v;else if(k==='style')e.style.cssText=v;else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}
+ for(const x of c.flat(Infinity))if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x));
+ if(val!==undefined)e.value=val;return e};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const KEY='aion2.arcana.v1';
+let store={cls:'Gladiator',byClass:{},t:0};
+const enc=o=>{let b='';for(const x of new TextEncoder().encode(JSON.stringify(o)))b+=String.fromCharCode(x);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+{const c=[];try{const m=location.hash.match(/^#s=([\w-]+)/);if(m)c.push(dec(m[1]))}catch(e){}
+ try{c.push(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+ for(const x of c)if(x&&D[x.cls]&&x.byClass&&(x.t||0)>=(store.t||0))store=x}
+let S;
+const normalize=(st,cls)=>{st=st&&typeof st==='object'?st:{};st.class=cls;
+ st.cards=Array.isArray(st.cards)?st.cards.filter(c=>c&&typeof c==='object'):[];st.rings=Array.isArray(st.rings)?st.rings.filter(r=>r&&Array.isArray(r.lines)):[];
+ [...st.cards,...st.rings].forEach(x=>{if(!x.id)x.id=uid()});
+ st.goals=st.goals&&typeof st.goals==='object'?st.goals:{};st.requireSet=st.requireSet&&SETS[st.requireSet.set]?st.requireSet:null;return st};
+const useClass=cls=>{store.cls=cls;S=store.byClass[cls]=normalize(store.byClass[cls],cls)};
+useClass(store.cls);
+let saveT,dirty=false;
+const flush=()=>{clearTimeout(saveT);if(!dirty)return;dirty=false;store.t=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+ const u='#s='+enc(store);try{history.replaceState(null,'',u)}catch(e){try{location.replace(u)}catch(_){}}};
+const save=()=>{dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,150)};
+addEventListener('pagehide',flush);addEventListener('beforeunload',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+let lastRes=null,sel=-1;
+
+// ---- scene data helpers ----
+const cardView=(c,hlFn)=>c&&c.id?{slot:c.slot,set:c.set,skills:c.skills.map(x=>({n:x.n,l:x.l,hl:hlFn?hlFn(x):false}))}:{slot:c.slot,empty:true};
+function previewData(){
+ const ctx=C.prepare(S);if(ctx.error)return{cards:SLOTS.map(slot=>({slot,empty:true})),rings:[]};
+ const cards=SLOTS.map((slot,j)=>{const o=ctx.slotOpts[j][0];return o?cardView({slot,id:o.id,set:o.set,skills:o.ref.skills}):{slot,empty:true}});
+ const pr=ctx.pairs[0].map(i=>ctx.ringOpts[i]);
+ return{cards,rings:pr.map(r=>({lines:r.ref.lines.map(l=>({n:isEmpty(l.skill)?null:l.skill,hl:false}))}))};
+}
+const isEmpty=s=>s===null||s===undefined||s==='';
+const resultData=r=>({cards:r.cards.map(c=>cardView(c,x=>x.l!==x.old)),rings:r.rings.map(g=>({lines:g.lines.map(l=>({n:l.skill,hl:l.changed}))}))});
+let scene=null;
+const refreshScene=(anim)=>{if(scene)scene.show(sel>=0&&lastRes?resultData(lastRes.results[sel]):previewData(),anim)};
+const onInvChange=()=>{save();renderInv();if(sel<0)refreshScene(false)};
+
+// ---- skill visuals ----
+const IMG=/*IMG*/{"skill_icons":{"Gladiator":{"Keen Strike":"https://metabot.gg/web/aion2/skills/11020000.webp","Leaping Slam":"https://metabot.gg/web/aion2/skills/11190000.webp","Overhead Slam":"https://metabot.gg/web/aion2/skills/11170000.webp","Ankle Slice":"https://metabot.gg/web/aion2/skills/11200000.webp","Aerial Snare":"https://metabot.gg/web/aion2/skills/11300000.webp","Ruinous Blow":"https://metabot.gg/web/aion2/skills/11100000.webp","Rending Blow":"https://metabot.gg/web/aion2/skills/11010000.webp","Mocking Blade":"https://metabot.gg/web/aion2/skills/11290000.webp","Rush Strike":"https://metabot.gg/web/aion2/skills/11360000.webp","Crushing Wave":"https://metabot.gg/web/aion2/skills/11050000.webp","Sword Aura Rampage":"https://metabot.gg/web/aion2/skills/11280000.webp","Defiance":"https://metabot.gg/web/aion2/skills/11260000.webp","Survival Stance":"https://metabot.gg/web/aion2/skills/11710000.webp","Blood Absorption":"https://metabot.gg/web/aion2/skills/11730000.webp","Attack Preparation":"https://metabot.gg/web/aion2/skills/11750000.webp","Destructive Impulse":"https://metabot.gg/web/aion2/skills/11770000.webp","Survival Willpower":"https://metabot.gg/web/aion2/skills/11790000.webp","Protection Armor":"https://metabot.gg/web/aion2/skills/11720000.webp","Identify Weakness":"https://metabot.gg/web/aion2/skills/11740000.webp","Impact Hit":"https://metabot.gg/web/aion2/skills/11760000.webp","Experienced Counterstrike":"https://metabot.gg/web/aion2/skills/11780000.webp","Murderous Burst":"https://metabot.gg/web/aion2/skills/11800000.webp"},"Templar":{"Vicious Strike":"https://metabot.gg/web/aion2/skills/12010000.webp","Poach":"https://metabot.gg/web/aion2/skills/12130000.webp","Annihilate":"https://metabot.gg/web/aion2/skills/12300000.webp","Judgment":"https://metabot.gg/web/aion2/skills/12240000.webp","Debilitating Smash":"https://metabot.gg/web/aion2/skills/12270000.webp","Punishment":"https://metabot.gg/web/aion2/skills/12090000.webp","Pummel":"https://metabot.gg/web/aion2/skills/12040000.webp","Shield Smite":"https://metabot.gg/web/aion2/skills/12100000.webp","Shield Rush":"https://metabot.gg/web/aion2/skills/12430000.webp","Warding Strike":"https://metabot.gg/web/aion2/skills/12350000.webp","Flash Rampage":"https://metabot.gg/web/aion2/skills/12340000.webp","Defiance":"https://metabot.gg/web/aion2/skills/12260000.webp","Enhance Health":"https://metabot.gg/web/aion2/skills/12710000.webp","Punishing Benediction":"https://metabot.gg/web/aion2/skills/12730000.webp","Guarding Seal":"https://metabot.gg/web/aion2/skills/12750000.webp","Insulting Roar":"https://metabot.gg/web/aion2/skills/12770000.webp","Fury":"https://metabot.gg/web/aion2/skills/12780000.webp","Warding Shield":"https://metabot.gg/web/aion2/skills/12720000.webp","Ironclad Defense":"https://metabot.gg/web/aion2/skills/12740000.webp","Impact Hit":"https://metabot.gg/web/aion2/skills/12760000.webp","Survival Willpower":"https://metabot.gg/web/aion2/skills/12790000.webp","Block Pain":"https://metabot.gg/web/aion2/skills/12800000.webp"},"Assassin":{"Quick Slice":"https://metabot.gg/web/aion2/skills/13010000.webp","Shadowstrike":"https://metabot.gg/web/aion2/skills/13070000.webp","Heart Gore":"https://metabot.gg/web/aion2/skills/13350000.webp","Whirlwind Slice":"https://metabot.gg/web/aion2/skills/13210000.webp","Shadow Fall":"https://metabot.gg/web/aion2/skills/13220000.webp","Insignia Explosion":"https://metabot.gg/web/aion2/skills/13130000.webp","Ambush":"https://metabot.gg/web/aion2/skills/13060000.webp","Savage Roar":"https://metabot.gg/web/aion2/skills/13100000.webp","Infiltrate":"https://metabot.gg/web/aion2/skills/13360000.webp","Flash Slice":"https://metabot.gg/web/aion2/skills/13050000.webp","Storm Rampage":"https://metabot.gg/web/aion2/skills/13340000.webp","Defiance":"https://metabot.gg/web/aion2/skills/13260000.webp","Heightened Sixth Sense":"https://metabot.gg/web/aion2/skills/13710000.webp","Apply Poison":"https://metabot.gg/web/aion2/skills/13730000.webp","Assault Stance":"https://metabot.gg/web/aion2/skills/13750000.webp","Ambush Stance":"https://metabot.gg/web/aion2/skills/13770000.webp","Revitalization Contract":"https://metabot.gg/web/aion2/skills/13790000.webp","Exploit Weakness":"https://metabot.gg/web/aion2/skills/13720000.webp","Rear Smite":"https://metabot.gg/web/aion2/skills/13740000.webp","Impact Hit":"https://metabot.gg/web/aion2/skills/13760000.webp","Defense Break":"https://metabot.gg/web/aion2/skills/13780000.webp","Determination":"https://metabot.gg/web/aion2/skills/13800000.webp"},"Ranger":{"Snipe":"https://metabot.gg/web/aion2/skills/14020000.webp","Snare Shot":"https://metabot.gg/web/aion2/skills/14130000.webp","Drill Dart":"https://metabot.gg/web/aion2/skills/14050000.webp","Burst Arrow":"https://metabot.gg/web/aion2/skills/14080000.webp","Explosion Trap":"https://metabot.gg/web/aion2/skills/14170000.webp","Tempest Shot":"https://metabot.gg/web/aion2/skills/14340000.webp","Deadshot":"https://metabot.gg/web/aion2/skills/14010000.webp","Marking Shot":"https://metabot.gg/web/aion2/skills/14090000.webp","Suppressing Arrow":"https://metabot.gg/web/aion2/skills/14070000.webp","Gale Arrow":"https://metabot.gg/web/aion2/skills/14110000.webp","Arrow Scattershot":"https://metabot.gg/web/aion2/skills/14330000.webp","Defiance":"https://metabot.gg/web/aion2/skills/14260000.webp","Vigilant Eye":"https://metabot.gg/web/aion2/skills/14710000.webp","Wind Vigor":"https://metabot.gg/web/aion2/skills/14730000.webp","Hunter's Resolve":"https://metabot.gg/web/aion2/skills/14750000.webp","Rooting Eye":"https://metabot.gg/web/aion2/skills/14770000.webp","Revitalization Contract":"https://metabot.gg/web/aion2/skills/14790000.webp","Concentrated Fire":"https://metabot.gg/web/aion2/skills/14720000.webp","Focused Eye":"https://metabot.gg/web/aion2/skills/14740000.webp","Unyielding Resolve":"https://metabot.gg/web/aion2/skills/14760000.webp","Melee Fire":"https://metabot.gg/web/aion2/skills/14780000.webp","Hunter's Soul":"https://metabot.gg/web/aion2/skills/14800000.webp"},"Sorcerer":{"Flame Arrow":"https://metabot.gg/web/aion2/skills/15210000.webp","Firestorm":"https://metabot.gg/web/aion2/skills/15040000.webp","Blaze":"https://metabot.gg/web/aion2/skills/15050000.webp","Frost Burst":"https://metabot.gg/web/aion2/skills/15220000.webp","Wish of Concentration":"https://metabot.gg/web/aion2/skills/15310000.webp","Hellfire":"https://metabot.gg/web/aion2/skills/15060000.webp","Ice Chain":"https://metabot.gg/web/aion2/skills/15090000.webp","Bittercold Wind":"https://metabot.gg/web/aion2/skills/15280000.webp","Frost":"https://metabot.gg/web/aion2/skills/15150000.webp","Winter's Shackles":"https://metabot.gg/web/aion2/skills/15110000.webp","Flame Scattershot":"https://metabot.gg/web/aion2/skills/15010000.webp","Defiance":"https://metabot.gg/web/aion2/skills/15240000.webp","Fire Mark":"https://metabot.gg/web/aion2/skills/15710000.webp","Cold Snap":"https://metabot.gg/web/aion2/skills/15730000.webp","Robe of Cold":"https://metabot.gg/web/aion2/skills/15750000.webp","Grace of Resistance":"https://metabot.gg/web/aion2/skills/15770000.webp","Revitalization Contract":"https://metabot.gg/web/aion2/skills/15790000.webp","Robe of Earth":"https://metabot.gg/web/aion2/skills/15720000.webp","Robe of Flame":"https://metabot.gg/web/aion2/skills/15740000.webp","Absorb Essence":"https://metabot.gg/web/aion2/skills/15760000.webp","Grace of Enhancement":"https://metabot.gg/web/aion2/skills/15780000.webp","Vitality Evaporation":"https://metabot.gg/web/aion2/skills/15800000.webp"},"Spiritmaster":{"Cold Shock":"https://metabot.gg/web/aion2/skills/16010000.webp","Summon: Fire Spirit":"https://metabot.gg/web/aion2/skills/16100000.webp","Jointstrike: Curse":"https://metabot.gg/web/aion2/skills/16140000.webp","Summon: Earth Spirit":"https://metabot.gg/web/aion2/skills/16130000.webp","Dimensional Control":"https://metabot.gg/web/aion2/skills/16330000.webp","Elemental Fusion":"https://metabot.gg/web/aion2/skills/16300000.webp","Combustion":"https://metabot.gg/web/aion2/skills/16040000.webp","Summon: Water Spirit":"https://metabot.gg/web/aion2/skills/16110000.webp","Soul's Cry":"https://metabot.gg/web/aion2/skills/16070000.webp","Summon: Wind Spirit":"https://metabot.gg/web/aion2/skills/16120000.webp","Rapid Scattershot":"https://metabot.gg/web/aion2/skills/16340000.webp","Defiance":"https://metabot.gg/web/aion2/skills/16200000.webp","Spirit Strike":"https://metabot.gg/web/aion2/skills/16710000.webp","Spirit's Descent":"https://metabot.gg/web/aion2/skills/16730000.webp","Spirit Revitalization":"https://metabot.gg/web/aion2/skills/16750000.webp","Spirit Communion":"https://metabot.gg/web/aion2/skills/16770000.webp","Element Unification":"https://metabot.gg/web/aion2/skills/16780000.webp","Spirit Protection":"https://metabot.gg/web/aion2/skills/16720000.webp","Corrode":"https://metabot.gg/web/aion2/skills/16740000.webp","Mental Focus":"https://metabot.gg/web/aion2/skills/16760000.webp","Consecutive Countercurrent":"https://metabot.gg/web/aion2/skills/16800000.webp","Revitalization Contract":"https://metabot.gg/web/aion2/skills/16790000.webp"},"Cleric":{"Earth's Retribution":"https://metabot.gg/web/aion2/skills/17010000.webp","Debilitating Mark":"https://metabot.gg/web/aion2/skills/17080000.webp","Chain of Torment":"https://metabot.gg/web/aion2/skills/17070000.webp","Condemnation":"https://metabot.gg/web/aion2/skills/17350000.webp","Radiant Recovery":"https://metabot.gg/web/aion2/skills/17120000.webp","Bolt":"https://metabot.gg/web/aion2/skills/17060000.webp","Judgment Thunder":"https://metabot.gg/web/aion2/skills/17040000.webp","Divine Aura":"https://metabot.gg/web/aion2/skills/17150000.webp","Light of Regeneration":"https://metabot.gg/web/aion2/skills/17090000.webp","Healing Light":"https://metabot.gg/web/aion2/skills/17100000.webp","Lightning Strike Scattershot":"https://metabot.gg/web/aion2/skills/17370000.webp","Defiance":"https://metabot.gg/web/aion2/skills/17240000.webp","Warm Benediction":"https://metabot.gg/web/aion2/skills/17710000.webp","Empyrean Lord's Grace":"https://metabot.gg/web/aion2/skills/17730000.webp","Immortal Veil":"https://metabot.gg/web/aion2/skills/17750000.webp","Prayer of Concentration":"https://metabot.gg/web/aion2/skills/17770000.webp","Survival Willpower":"https://metabot.gg/web/aion2/skills/17790000.webp","Empyrean Lords' Benediction":"https://metabot.gg/web/aion2/skills/17720000.webp","Healing Enhancement":"https://metabot.gg/web/aion2/skills/17740000.webp","Heal Block":"https://metabot.gg/web/aion2/skills/17760000.webp","Radiant Benediction":"https://metabot.gg/web/aion2/skills/17800000.webp","Earth's Grace":"https://metabot.gg/web/aion2/skills/17780000.webp"},"Chanter":{"Onslaught":"https://metabot.gg/web/aion2/skills/18010000.webp","Rushing Smash":"https://metabot.gg/web/aion2/skills/18090000.webp","Wave Blow":"https://metabot.gg/web/aion2/skills/18080000.webp","Heat Wave Blow":"https://metabot.gg/web/aion2/skills/18150000.webp","Dark Crush":"https://metabot.gg/web/aion2/skills/18100000.webp","Spinning Strike":"https://metabot.gg/web/aion2/skills/18290000.webp","Incandescent Blow":"https://metabot.gg/web/aion2/skills/18040000.webp","Impactful Crush":"https://metabot.gg/web/aion2/skills/18060000.webp","Tremor Crush":"https://metabot.gg/web/aion2/skills/18210000.webp","Recuperation":"https://metabot.gg/web/aion2/skills/18120000.webp","Gust Rampage":"https://metabot.gg/web/aion2/skills/18300000.webp","Defiance":"https://metabot.gg/web/aion2/skills/18200000.webp","Blessing of Life":"https://metabot.gg/web/aion2/skills/18710000.webp","Protection Circle":"https://metabot.gg/web/aion2/skills/18730000.webp","Attack Preparation":"https://metabot.gg/web/aion2/skills/18750000.webp","Raging Spell":"https://metabot.gg/web/aion2/skills/18770000.webp","Crossguard":"https://metabot.gg/web/aion2/skills/18720000.webp","Inspiring Spell":"https://metabot.gg/web/aion2/skills/18740000.webp","Impact Hit":"https://metabot.gg/web/aion2/skills/18760000.webp","Earth's Promise":"https://metabot.gg/web/aion2/skills/18780000.webp","Wind's Promise":"https://metabot.gg/web/aion2/skills/18800000.webp","Survival Willpower":"https://metabot.gg/web/aion2/skills/11790000.webp"},"Brawler":{"Rampage":"https://metabot.gg/web/aion2/skills/19130000.webp","Chain Fist":"https://metabot.gg/web/aion2/skills/19420000.webp","Defiance":"https://metabot.gg/web/aion2/skills/19450000.webp","Impact Blow":"https://metabot.gg/web/aion2/skills/19780000.webp","Revitalization Contract":"https://metabot.gg/web/aion2/skills/19790000.webp","Hold the Line":"https://metabot.gg/web/aion2/skills/19710000.webp","Impact Hit":"https://metabot.gg/web/aion2/skills/19760000.webp","Lightweight":"https://metabot.gg/web/aion2/skills/19800000.webp","Combo Strike":"https://metabot.gg/web/aion2/skills/19010000.webp","Spinning Kick":"https://metabot.gg/web/aion2/skills/19040000.webp","Explosive Fist":"https://metabot.gg/web/aion2/skills/19200000.webp","Ascending Strike":"https://metabot.gg/web/aion2/skills/19160000.webp","Flying Kick":"https://metabot.gg/web/aion2/skills/19170000.webp","Gale Strike":"https://metabot.gg/web/aion2/skills/19070000.webp","Typhoon Barrage":"https://metabot.gg/web/aion2/skills/19250000.webp","Ground Slam":"https://metabot.gg/web/aion2/skills/19090000.webp","Iron Mountain Charge":"https://metabot.gg/web/aion2/skills/19230000.webp","Mind Shift":"https://metabot.gg/web/aion2/skills/19730000.webp","Frontal Breakthrough":"https://metabot.gg/web/aion2/skills/19720000.webp","Rampage Amplification":"https://metabot.gg/web/aion2/skills/19750000.webp","Intimidation":"https://metabot.gg/web/aion2/skills/19740000.webp","Colossal Rage":"https://metabot.gg/web/aion2/skills/19770000.webp"}},"card_art":{"Bell":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_defenceset2.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_bell_u_pveset2.webp"},"Chalice":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_defenceset2.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_grail_u_pveset2.webp"},"Compass":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_defenceset2.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_compass_u_pveset2.webp"},"Mirror":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_defenceset2.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_mirror_u_pveset2.webp"},"Parchment":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_defenceset2.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_parchment_u_pveset2.webp"},"Scales":{"Indomitable Dedication":"https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp","Protected Soul":"https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_cureset1.webp","Punishing Overture":"https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pveset1.webp","Primal Vigor":"https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp","Magic Armor":"https://metabot.gg/web/aion2/items/icon_arcana_card_libra_u_pvpset1.webp"}}}/*END*/;
+const SHORT={'Primal Vigor':'Vigor','Magic Armor':'Magic','Punishing Overture':'Punishment','Protected Soul':'Protection','Indomitable Dedication':'Indomitability'};
+const isAct=n=>D[S.class].a.includes(n);
+const hueOf=n=>{let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%360;return x};
+function skIcon(n){const t=isAct(n)?'a':'p',u=(IMG.skill_icons[S.class]||{})[n];
+ const fb=()=>h('i',{class:'sic fb '+t,style:'--h:'+hueOf(n)},n.split(/[\s:]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join(''));
+ return u?h('img',{class:'sic '+t,onerror:e=>e.target.replaceWith(fb()),alt:'',loading:'lazy',referrerpolicy:'no-referrer',src:u}):fb()}
+const skName=n=>h('span',{class:'snm '+(isAct(n)?'a':'p')},n);
+const skLabel=n=>h('span',{class:'skl'},skIcon(n),skName(n));
+function cardArt(slot,set){const u=(IMG.card_art[slot]||{})[set],fb=()=>h('div',{class:'art fb'},slot[0]);
+ return u?h('img',{class:'art',alt:'',referrerpolicy:'no-referrer',onerror:e=>e.target.replaceWith(fb()),src:u}):fb()}
+// ---- skill picker popover ----
+let pop=null;
+const closePick=()=>{if(pop){pop.remove();pop=null}};
+addEventListener('pointerdown',e=>{if(pop&&!pop.contains(e.target)&&!e.target.closest('.pickbtn'))closePick()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closePick()});
+addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))closePick()},true);
+function openPick(anchor,{options,used,current,allowStat,onPick}){
+ const was=pop&&pop._a===anchor;closePick();if(was)return;
+ const opt=n=>h('button',{class:'opt'+(n===current?' cur':''),disabled:used.includes(n),title:used.includes(n)?'Already on this item':'',onclick:()=>{closePick();onPick(n)}},skIcon(n),skName(n));
+ const groups=[['Active skills',options.filter(isAct)],['Passive skills',options.filter(n=>!isAct(n))]].filter(g=>g[1].length);
+ pop=h('div',{class:'pick'},allowStat?h('button',{class:'opt'+(current==null?' cur':''),onclick:()=>{closePick();onPick(null)}},h('i',{class:'sic fb st'},'-'),h('span',{class:'dim'},'Stat line (no skill)')):null,
+  groups.map(([g,l])=>[h('div',{class:'grp'},g),l.map(opt)]));
+ pop._a=anchor;document.body.append(pop);
+ const r=anchor.getBoundingClientRect();pop.style.minWidth=Math.max(230,r.width)+'px';
+ const ph=pop.offsetHeight;let top=r.bottom+4;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-4);
+ pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+'px';pop.style.top=top+'px';
+ const c=pop.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});
+}
+// ---- card editor ----
+const poolOf=slot=>C.pool(S.class,slot);
+const MODES_UI=[['pinned','Pin','Pinned: always equipped, levels fixed'],['keep','Keep','Keep levels: may be swapped for another owned card, levels fixed'],['reroll','Reroll','Reroll levels: may be swapped, and its 9 points can move between its same 4 skills']];
+function cardEditor(card){
+ const errs=C.validateCard(card,S.class),left=9-card.skills.reduce((a,x)=>a+(x.l||0),0),p=poolOf(card.slot),upd=()=>onInvChange();
+ const rows=card.skills.map((x,i)=>{const used=card.skills.filter((_,k)=>k!==i).map(y=>y.n),max=Math.min(4,x.l+Math.max(0,left));
+  const btn=h('button',{class:'pickbtn',title:x.n+' (click to change)',onclick:()=>openPick(btn,{options:p,used,current:x.n,onPick:n=>{if(n){x.n=n;upd()}}})},skIcon(x.n),skName(x.n),h('i',{class:'car'}));
+  return h('div',{class:'srow'},btn,
+   h('div',{class:'pips',title:'Level '+x.l+' (max 4 per skill, 9 per card)'},[1,2,3,4].map(v=>h('button',{class:'pip'+(v<=x.l?' on':''),disabled:v>max,title:'Set level '+v,onclick:()=>{x.l=v;upd()}}))),
+   h('b',{class:'lvn'},'+'+x.l))});
+ return h('div',{class:'acard'+(errs.length?' bad':'')+(card.mode==='pinned'?' pinned':''),style:'--c:'+(SETS[card.set]?SETS[card.set].color:'#777')},
+  h('div',{class:'ahead'},h('div',{class:'artw'},cardArt(card.slot,card.set),h('b',{class:'plus'},'+5')),
+   h('div',{class:'ttl'},h('div',{class:'nm'},card.slot+' of '+(SHORT[card.set]||card.set)),
+    h('select',{class:'setsel',value:card.set,title:'Card set',onchange:e=>{card.set=e.target.value;upd()}},Object.keys(SETS).map(s=>h('option',{value:s},s)))),
+   h('button',{class:'del',title:'Delete card',onclick:()=>{if(confirm('Delete this '+card.slot+' card?')){S.cards=S.cards.filter(c=>c!==card);upd()}}},'\u00d7')),
+  h('div',{class:'skills'},rows),
+  h('div',{class:'afoot'},
+   h('div',{class:'seg'},MODES_UI.map(([v,t,tt])=>h('button',{class:v===card.mode?'on':'',title:tt,onclick:()=>{card.mode=v;upd()}},t))),
+   h('span',{class:'small '+(left===0?'ok':'err'),title:'Unique +5: 4 base levels + 5 enhancements = 9'},left===0?'9 / 9':left+' pt'+(left===1?'':'s')+' left')),
+  errs.filter(e=>!e.startsWith('Levels sum')).map(e=>h('div',{class:'err'},e)));
+}
+function newCard(slot){const p=poolOf(slot);return{id:uid(),slot,set:'Primal Vigor',mode:'keep',skills:p.slice(0,4).map((n,i)=>({n,l:[3,2,2,2][i]}))}}
+function ringEditor(r,i){
+ const errs=C.validateRing(r,S.class),act=D[S.class].a,upd=()=>onInvChange();
+ return h('div',{class:'ring'+(errs.length?' bad':'')+(r.pinned?' pinned':'')},
+  h('div',{class:'rhead'},h('div',{class:'rico'}),
+   h('div',{class:'ttl'},h('div',{class:'nm'},'Ring '+(i+1)),
+    h('div',{class:'seg sm'},[[4,'Regular unique'],[5,'Regular + Philosopher stone, or crafted'],[6,'Crafted + Philosopher stone']].map(([k,tt])=>h('button',{class:r.lines.length===k?'on':'',title:tt,
+     onclick:()=>{while(r.lines.length<k)r.lines.push({skill:null,locked:true});r.lines.length=k;upd()}},k+' lines')))),
+   h('label',{class:'pinl',title:'Always equipped'},h('input',{type:'checkbox',checked:!!r.pinned,onchange:e=>{r.pinned=e.target.checked;upd()}}),'Pin'),
+   h('button',{class:'del',title:'Delete ring',onclick:()=>{if(confirm('Delete ring '+(i+1)+'?')){S.rings=S.rings.filter(x=>x!==r);upd()}}},'\u00d7')),
+  r.lines.map((l,k)=>{const used=r.lines.filter((_,m)=>m!==k).map(x=>x.skill).filter(Boolean);
+   const btn=h('button',{class:'pickbtn',title:'Change skill',onclick:()=>openPick(btn,{options:act,used,current:l.skill||null,allowStat:true,onPick:n=>{l.skill=n;upd()}})},
+    l.skill?[skIcon(l.skill),skName(l.skill)]:[h('i',{class:'sic fb st'},'-'),h('span',{class:'dim snm'},'Stat line')],h('i',{class:'car'}));
+   return h('div',{class:'rline'+(l.locked?'':' open')},btn,
+    h('button',{class:'lk',title:l.locked?'Locked: keeps this line. Click to allow reroll.':'Rerollable: the optimizer may change this line. Click to lock.',onclick:()=>{l.locked=!l.locked;upd()}},l.locked?'Locked':'Reroll'))}),
+  errs.map(e=>h('div',{class:'err'},e)));
+}
+function renderInv(){
+ closePick();
+ $('cards').replaceChildren(...SLOTS.map(slot=>{const list=S.cards.filter(c=>c.slot===slot),n=poolOf(slot).length;
+  return h('div',{class:'slot'},h('div',{class:'hd'},h('span',{},slot,h('span',{class:'dim'},n>=20?'any skill':n+' '+(slot==='Bell'||slot==='Mirror'?'passive':'active')+' skills')),list.length?h('span',{class:'cnt'},list.length+' owned'):null),
+   h('div',{class:'agrid'},list.map(cardEditor),h('button',{class:'addc',onclick:()=>{S.cards.push(newCard(slot));onInvChange()}},h('span',{},'+'),'Add '+slot)))}));
+ $('rings').replaceChildren(...S.rings.map(ringEditor));
+}
+// ---- goals ----
+const bars={};
+function renderGoals(){
+ const body=$('goals');body.replaceChildren();
+ const rows=[...D[S.class].a.map(s=>[s,'a']),...D[S.class].p.map(s=>[s,'p'])];
+ for(const[s,ty]of rows){
+  const g=S.goals[s]=S.goals[s]||{};
+  const tIn=h('input',{type:'number',min:1,max:99,value:g.target??'',placeholder:'-',onchange:e=>{g.target=e.target.value===''?null:Math.max(1,Math.min(99,+e.target.value));tIn.value=g.target??'';upd()}});
+  const wIn=h('input',{type:'number',min:0,max:5,value:g.weight??'',placeholder:'auto',style:'width:48px',onchange:e=>{g.weight=e.target.value===''?null:Math.max(0,Math.min(5,Math.round(+e.target.value)));wIn.value=g.weight??'';upd()}});
+  const bIn=h('input',{type:'number',min:0,max:14,value:g.base??0,onchange:e=>{g.base=Math.max(0,Math.min(14,Math.round(+e.target.value||0)));bIn.value=g.base;upd()}});
+  const fill=h('i'),txt=h('span',{class:'small dim'}),bar=h('div',{class:'bar'},fill,[8,12,16,20].map(t=>h('u',{style:'left:'+t/24*100+'%'})));
+  const tm=h('u',{class:'t'});bar.append(tm);
+  bars[s]={fill,txt,tm};
+  const upd=()=>{save();paintBar(s);if(sel<0)paintBars(null)};
+  body.append(h('tr',{},h('td',{},skLabel(s)),h('td',{},bIn),
+   h('td',{},h('div',{class:'row',style:'gap:2px;flex-wrap:nowrap'},tIn,h('span',{class:'q'},[8,12,16,20].map(t=>h('button',{onclick:()=>{g.target=t;tIn.value=t;upd()}},t)),h('button',{onclick:()=>{g.target=null;tIn.value='';upd()},title:'Clear target'},'x')))),
+   h('td',{},wIn),h('td',{},bar,txt)));
+  paintBar(s);
+ }
+}
+function paintBar(s,total){const g=S.goals[s]||{},b=bars[s];if(!b)return;const t=total??(g.base||0);
+ b.fill.style.width=Math.min(100,t/24*100)+'%';b.tm.style.display=g.target>0?'block':'none';b.tm.style.left=Math.min(100,(g.target||0)/24*100)+'%';
+ b.txt.textContent=t+(g.target>0?' / '+g.target:'');b.txt.style.color=g.target>0&&t<g.target?'var(--bad)':'';}
+const paintBars=r=>{for(const s in bars)paintBar(s,r?r.totals.find(x=>x.skill===s).total:undefined)};
+
+// ---- results ----
+function resultView(r,i,best){
+ const miss=r.totals.filter(t=>t.target!==null);
+ return h('div',{class:'res'+(i===sel?' sel':''),onclick:()=>select(i)},
+  h('div',{class:'t'},h('b',{style:'color:var(--gold)'},'#'+(i+1)+' '),
+   h('span',{class:r.reached?'ok':'err'},r.reached?'All targets reached':'Targets not reached (deficit '+r.deficit+')'),
+   h('span',{class:'dim small'},r.changes+' change'+(r.changes===1?'':'s')+' | score '+r.score)),
+  r.cards.map(c=>h('div',{class:'cl'},h('b',{},c.slot),c.id?[h('span',{style:'color:'+SETS[c.set].color},c.set+': '),c.skills.map((x,k)=>h('span',{class:'snm '+(isAct(x.n)?'a':'p')+(x.l!==x.old?' chg':'')},(k?', ':'')+x.n+' '+x.l+(x.l!==x.old?' (was '+x.old+')':'')))]:h('span',{class:'dim'},'empty'))),
+  r.rings.map((g,k)=>h('div',{class:'cl'},h('b',{},'Ring '+(k+1)),g.lines.map((l,m)=>h('span',{class:(l.skill?'snm a':'dim')+(l.changed?' chg':'')},(m?', ':'')+(l.skill||'stat')+(l.locked?'*':''))))),
+  r.rings.length?h('div',{class:'dim small'},'* locked line; highlighted = rerolled'):null,
+  h('div',{},miss.map(t=>h('span',{class:'chip '+(t.total>=t.target?'met':'miss')},t.skill+' '+t.total+'/'+t.target)),
+   r.bonuses.map(b=>h('span',{class:'chip',style:'border-color:'+SETS[b.set].color,title:SETS[b.set]['b'+b.pieces]},b.set+' '+b.pieces+'pc'))));
+}
+function select(i){sel=i;[...$('results').children].forEach((el,k)=>el.classList.toggle('sel',k===i));
+ paintBars(lastRes.results[i]);refreshScene(true)}
+function showResults(res){
+ lastRes=res;sel=-1;const box=$('results');box.replaceChildren();
+ const w=$('warns');w.replaceChildren(...res.warnings.map(x=>h('div',{class:'warn'},x)));
+ if(res.approximate)w.append(h('div',{class:'warn'},'Search space has '+res.total.toLocaleString()+' combinations (over 200,000): local search was used, so these results are approximate.'));
+ if(!res.results.length){box.append(h('div',{class:'dim'},'No valid equipment set found'+(S.requireSet?' (check the required set filter).':'.')));paintBars(null);refreshScene(false);return}
+ if(!res.anyReached)box.append(h('div',{class:'warn'},'Targets not reached: showing the closest results.'));
+ res.results.forEach((r,i)=>box.append(resultView(r,i)));select(0);
+}
+async function calculate(){
+ const btn=$('go');btn.disabled=true;$('status').textContent='Calculating...';
+ try{const res=await C.optimize(JSON.parse(JSON.stringify(S)),{chunkMs:12,onProgress:p=>{$('pbar').style.width=Math.round(p*100)+'%'}});
+  if(res.error){$('status').textContent=res.error}else{showResults(res);$('status').textContent=res.evaluated.toLocaleString()+' candidates evaluated'}}
+ catch(e){$('status').textContent='Error: '+e.message;console.error(e)}
+ btn.disabled=false;
+}
+
+// ---- header / persistence ----
+function fullRender(){
+ paintCls();renderInv();renderGoals();
+ $('reqSet').value=S.requireSet?S.requireSet.set:'';$('reqN').value=S.requireSet?S.requireSet.pieces:4;$('reqN').disabled=!S.requireSet;
+ lastRes=null;sel=-1;$('results').replaceChildren();$('warns').replaceChildren();$('pbar').style.width='0';$('status').textContent='';refreshScene(false);
+}
+const ICONS={"Gladiator":"https://metabot.gg/web/aion2/classes/gladiator.webp","Templar":"https://metabot.gg/web/aion2/classes/templar.webp","Assassin":"https://metabot.gg/web/aion2/classes/assassin.webp","Ranger":"https://metabot.gg/web/aion2/classes/ranger.webp","Sorcerer":"https://metabot.gg/web/aion2/classes/sorcerer.webp","Spiritmaster":"https://metabot.gg/web/aion2/classes/spiritmaster.webp","Cleric":"https://metabot.gg/web/aion2/classes/cleric.webp","Chanter":"https://metabot.gg/web/aion2/classes/chanter.webp","Brawler":"https://metabot.gg/web/aion2/classes/brawler.webp"};
+const paintCls=()=>[...$('clsBar').children].forEach(b=>b.classList.toggle('on',b.dataset.c===store.cls));
+$('clsBar').replaceChildren(...Object.keys(D).map(c=>h('button',{class:'cls','data-c':c,title:c,onclick:()=>{if(c===store.cls)return;useClass(c);save();fullRender()}},
+ ICONS[c]?h('img',{onerror:e=>e.target.replaceWith(h('i',{class:'mono'},c[0])),alt:'',referrerpolicy:'no-referrer',src:ICONS[c]}):h('i',{class:'mono'},c[0]),h('span',{},c))));
+$('reqSet').replaceChildren(h('option',{value:''},'(none)'),...Object.keys(SETS).map(s=>h('option',{value:s},s)));
+const setReq=()=>{const s=$('reqSet').value;S.requireSet=s?{set:s,pieces:+$('reqN').value}:null;$('reqN').disabled=!s;save()};
+$('reqSet').onchange=setReq;$('reqN').onchange=setReq;
+$('addRing').onclick=()=>{S.rings.push({id:uid(),pinned:false,lines:[0,1,2,3].map(()=>({skill:null,locked:true}))});onInvChange()};
+$('go').onclick=calculate;
+$('clr').onclick=()=>{if(confirm('Delete all cards, rings and goals for '+store.cls+'?')){store.byClass[store.cls]=null;useClass(store.cls);save();fullRender()}};
+$('exp').onclick=()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),download:'aion2-arcana-'+S.class+'.json'});document.body.append(a);a.click();a.remove()};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!o||!D[o.class])throw new Error('Unknown or missing class');
+  store.byClass[o.class]=null;store.cls=o.class;store.byClass[o.class]=o;useClass(o.class);save();fullRender()}
+ catch(err){alert('Import failed: '+err.message)}};
+
+// ---- three.js scene (optional) ----
+const hue=n=>{let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%360;return x};
+async function initScene(el){
+ let T;
+ try{await document.fonts.ready}catch(e){}
+ try{T=await import('three')}catch(e){el.prepend(h('div',{class:'noscene'},'3D scene unavailable (three.js could not be loaded from the CDN). Everything else works normally.'));return null}
+ let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){el.prepend(h('div',{class:'noscene'},'3D scene unavailable (WebGL not supported).'));return null}
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio));el.prepend(renderer.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.set(0,-.2,8.5);cam.lookAt(0,-.4,0);
+ sc.add(new T.AmbientLight(0xffffff,.9));const pl=new T.PointLight(0xffd98a,35,30);pl.position.set(0,2,6);sc.add(pl);
+ const sg=new T.BufferGeometry(),pts=[];for(let i=0;i<250;i++)pts.push((Math.random()-.5)*30,(Math.random()-.5)*16,-4-Math.random()*8);
+ sg.setAttribute('position',new T.Float32BufferAttribute(pts,3));sc.add(new T.Points(sg,new T.PointsMaterial({color:0xb9a8ff,size:.05})));
+ const W=320,H=480;
+ function face(d){
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const col=d.empty?'#3a3548':SETS[d.set].color;
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#221b33');gr.addColorStop(1,'#0e0b16');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle=col;g.lineWidth=6;g.strokeRect(5,5,W-10,H-10);g.strokeStyle='#d2ab55';g.lineWidth=1.5;g.strokeRect(13,13,W-26,H-26);
+  g.textAlign='center';g.fillStyle='#e2ba66';g.font='700 30px Cinzel, Georgia, serif';g.fillText(d.slot.toUpperCase(),W/2,60);
+  if(d.empty){g.fillStyle='#6f6784';g.font='22px Cinzel, Georgia, serif';g.fillText('empty',W/2,H/2)}
+  else{g.fillStyle=col;g.font='600 18px Inter, sans-serif';g.fillText(d.set,W/2,94);
+   g.fillStyle=col;g.fillRect(W/2-40,108,80,2);
+   d.skills.forEach((s,i)=>{const y=150+i*80;g.textAlign='left';g.fillStyle=s.hl?'#ffd86b':'#ece6da';
+    let fs=25;do{g.font=(s.hl?'700 ':'600 ')+fs+'px Inter, sans-serif'}while(g.measureText(s.n).width>W-52&&--fs>16);
+    let t=s.n;while(g.measureText(t).width>W-52&&t.length>3)t=t.slice(0,-2);if(t!==s.n)t+='..';g.fillText(t,26,y);
+    for(let k=0;k<4;k++){g.fillStyle=k<s.l?(s.hl?'#ffd86b':col):'#2a2438';g.fillRect(26+k*68,y+12,60,14);g.strokeStyle='#00000066';g.strokeRect(26+k*68,y+12,60,14)}})}
+  const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;return tx};
+ const geo=new T.BoxGeometry(1.3,1.95,.04),side=new T.MeshStandardMaterial({color:0x4a3a1a,metalness:.8,roughness:.4}),back=new T.MeshStandardMaterial({color:0x1b1530});
+ const cards=SLOTS.map((_,i)=>{const m=new T.Mesh(geo,[side,side,side,side,new T.MeshBasicMaterial({color:0x222}),back]);m.userData={i,t:99,tip:'',tilt:{x:0,y:0}};sc.add(m);return m});
+ const pose=i=>{const u=i-2.5;return{x:u*1.45,y:.55-.09*u*u,z:-Math.abs(u)*.05,r:-u*.05}};
+ const rings=[0,1].map(i=>{const g=new T.Group();g.position.set(i?1.75:-1.75,-1.85,0);sc.add(g);return g});
+ const tor=new T.TorusGeometry(.62,.07,16,64),goldM=new T.MeshStandardMaterial({color:0xd2ab55,metalness:.9,roughness:.25});
+ const gemG=new T.OctahedronGeometry(.13);
+ let hover=null;const ray=new T.Raycaster(),mouse=new T.Vector2(2,2),tip=$('tip');
+ const api={show(data,anim){
+   data.cards.forEach((d,i)=>{const m=cards[i];const old=m.material[4];m.material[4]=new T.MeshBasicMaterial({map:face(d)});if(old.map)old.map.dispose();old.dispose();
+    m.userData.tip=d.empty?d.slot+': empty':d.slot+' - '+d.set+'\n'+d.skills.map(s=>s.n+' +'+s.l).join('\n');if(anim)m.userData.t=-i*.09}),
+   rings.forEach((g,i)=>{g.clear();const rd=data.rings[i];g.visible=!!rd;if(!rd)return;g.add(new T.Mesh(tor,goldM));
+    g.userData.tip='Ring '+(i+1)+'\n'+rd.lines.map(l=>l.n||'stat').join('\n');
+    rd.lines.forEach((l,k)=>{const a=k/rd.lines.length*Math.PI*2,c=l.n?new T.Color().setHSL(hue(l.n)/360,.8,.55):new T.Color(0x444444);
+     const gm=new T.Mesh(gemG,new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:l.hl?1.6:.6}));
+     gm.position.set(Math.cos(a)*.62,Math.sin(a)*.62,.08);gm.scale.setScalar(l.hl?1.7:1);gm.userData.tip=(l.n||'stat line')+(l.hl?' (rerolled)':'');g.add(gm)})});
+   if(anim)rings.forEach(g=>g.scale.setScalar(.01))}};
+ const resize=()=>{const w=el.clientWidth,hh=el.clientHeight;renderer.setSize(w,hh,false);cam.aspect=w/hh;cam.fov=38;const tf=Math.tan(cam.fov*Math.PI/360),dd=Math.max(2.25/tf,4.55/(tf*cam.aspect))*1.03;cam.position.set(0,-.35,dd);cam.lookAt(0,-.35,0);cam.updateProjectionMatrix()};
+ new ResizeObserver(resize).observe(el);resize();
+ el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();mouse.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);tip.style.left=Math.min(e.clientX-b.left+12,b.width-150)+'px';tip.style.top=(e.clientY-b.top+12)+'px'});
+ el.addEventListener('pointerleave',()=>{mouse.set(2,2)});
+ const clock=new T.Clock();
+ (function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta()),tt=clock.elapsedTime;
+  ray.setFromCamera(mouse,cam);const hits=ray.intersectObjects([...cards,...rings.filter(g=>g.visible)],true);
+  hover=hits.length?hits[0].object:null;let hc=null,tp='';
+  if(hover){tp=hover.userData.tip||(hover.parent&&hover.parent.userData.tip)||'';if(hover.userData.i!==undefined)hc=hover;
+   if(hover.parent&&hover.parent.userData.tip&&hover.userData.tip)tp=hover.userData.tip+'\n\n'+hover.parent.userData.tip}
+  tip.style.display=tp?'block':'none';tip.textContent=tp;
+  cards.forEach((m,i)=>{const u=m.userData,p=pose(i);u.t+=dt;const k=Math.max(0,Math.min(1,u.t/.9)),e=1-Math.pow(1-k,3);
+   const lift=m===hc?.35:0,tx=m===hc?-mouse.y*.35:0,ty=m===hc?mouse.x*.35:0;u.tilt.x+=(tx-u.tilt.x)*.15;u.tilt.y+=(ty-u.tilt.y)*.15;
+   m.position.set(p.x*e,(-1.8+(p.y+1.8)*e)+lift*(k>=1?1:0),p.z+(m===hc?.5:0)+(1-e)*1.5);
+   m.rotation.set(u.tilt.x,u.tilt.y+(1-e)*Math.PI,p.r*e);m.scale.setScalar(.5+.5*e)});
+  rings.forEach((g,i)=>{g.rotation.set(.22+Math.sin(tt*.7+i)*.08,Math.sin(tt*.5+i*1.3)*.4,tt*.25*(i?-1:1));g.scale.setScalar(Math.min(1,g.scale.x+dt*2))});
+  renderer.render(sc,cam)})();
+ return api;
+}
+fullRender();
+initScene($('scene')).then(s=>{scene=s;if(scene)refreshScene(true)});
+</script>
+</body>
+</html>

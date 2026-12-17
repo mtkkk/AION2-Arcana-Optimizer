@@ -1,0 +1,2658 @@
+{
+ "source_notes": "Pools from gamewith.ai (KR-based, all 9 classes, slots Chalice/Scales/Parchment/Compass/Bell/Mirror) cross-checked with metabot.gg/en/aion-2/arcana (Global names; confirmed identical for 8 classes Gladiator..Chanter in Chalice/Parchment/Compass/Bell/Mirror). Brawler (gamewith 'Fighter') NOT seen on metabot in fetch (page truncated), so its names are gamewith-only. Scales pool = same 22 as Chalice on gamewith; metabot shows no Scales pool. Rates are first-draw only; later draws re-weighted. Brawler KR name not verified (left null).",
+ "slots": {
+  "Chalice": {
+   "pool_size": 22
+  },
+  "Scales": {
+   "pool_size": 22,
+   "note": "gamewith only; identical to Chalice"
+  },
+  "Parchment": {
+   "pool_size": 6,
+   "type": "active"
+  },
+  "Compass": {
+   "pool_size": 6,
+   "type": "active"
+  },
+  "Bell": {
+   "pool_size": 5,
+   "type": "passive"
+  },
+  "Mirror": {
+   "pool_size": 5,
+   "type": "passive"
+  }
+ },
+ "classes": {
+  "Gladiator": {
+   "kr_name": "검성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Keen Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Leaping Slam",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Overhead Slam",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Ankle Slice",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Aerial Snare",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Ruinous Blow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Rending Blow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Mocking Blade",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Rush Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Crushing Wave",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Sword Aura Rampage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Survival Stance",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Blood Absorption",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Attack Preparation",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Destructive Impulse",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Survival Willpower",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Protection Armor",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Identify Weakness",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Impact Hit",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Experienced Counterstrike",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Murderous Burst",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Templar": {
+   "kr_name": "수호성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Vicious Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Poach",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Annihilate",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Judgment",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Debilitating Smash",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Punishment",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Pummel",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Shield Smite",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Shield Rush",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Warding Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Flash Rampage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Enhance Health",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Punishing Benediction",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Guarding Seal",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Insulting Roar",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Fury",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Warding Shield",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Ironclad Defense",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Impact Hit",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Survival Willpower",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Block Pain",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Assassin": {
+   "kr_name": "살성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Quick Slice",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Shadowstrike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Heart Gore",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Whirlwind Slice",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Shadow Fall",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Insignia Explosion",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Ambush",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Savage Roar",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Infiltrate",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Flash Slice",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Storm Rampage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Heightened Sixth Sense",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Apply Poison",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Assault Stance",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Ambush Stance",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Revitalization Contract",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Exploit Weakness",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Rear Smite",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Impact Hit",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Defense Break",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Determination",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Ranger": {
+   "kr_name": "궁성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Snipe",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Snare Shot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Drill Dart",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Burst Arrow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Explosion Trap",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Tempest Shot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Deadshot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Marking Shot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Suppressing Arrow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Gale Arrow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Arrow Scattershot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Vigilant Eye",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Wind Vigor",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Hunter's Resolve",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Rooting Eye",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Revitalization Contract",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Concentrated Fire",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Focused Eye",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Unyielding Resolve",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Melee Fire",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Hunter's Soul",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Sorcerer": {
+   "kr_name": "마도성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Flame Arrow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Firestorm",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Blaze",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Frost Burst",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Wish of Concentration",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Hellfire",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Ice Chain",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Bittercold Wind",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Frost",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Winter's Shackles",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Flame Scattershot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Fire Mark",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Cold Snap",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Robe of Cold",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Grace of Resistance",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Revitalization Contract",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Robe of Earth",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Robe of Flame",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Absorb Essence",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Grace of Enhancement",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Vitality Evaporation",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Spiritmaster": {
+   "kr_name": "정령성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Cold Shock",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Summon: Fire Spirit",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Jointstrike: Curse",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Summon: Earth Spirit",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Dimensional Control",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Elemental Fusion",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Combustion",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Summon: Water Spirit",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Soul's Cry",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Summon: Wind Spirit",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Rapid Scattershot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Spirit Strike",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Spirit's Descent",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Spirit Revitalization",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Spirit Communion",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Element Unification",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Spirit Protection",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Corrode",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Mental Focus",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Consecutive Countercurrent",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Revitalization Contract",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Cleric": {
+   "kr_name": "치유성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Earth's Retribution",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Debilitating Mark",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Chain of Torment",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Condemnation",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Radiant Recovery",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Bolt",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Judgment Thunder",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Divine Aura",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Light of Regeneration",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Healing Light",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Lightning Strike Scattershot",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Warm Benediction",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Empyrean Lord's Grace",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Immortal Veil",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Prayer of Concentration",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Survival Willpower",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Empyrean Lords' Benediction",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Healing Enhancement",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Heal Block",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Radiant Benediction",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Earth's Grace",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Chanter": {
+   "kr_name": "호법성",
+   "fighter_alias": null,
+   "skills": [
+    {
+     "name": "Onslaught",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Rushing Smash",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Wave Blow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Heat Wave Blow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Dark Crush",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Spinning Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Incandescent Blow",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Impactful Crush",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Tremor Crush",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Recuperation",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Gust Rampage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Blessing of Life",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Protection Circle",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Attack Preparation",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Raging Spell",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Survival Willpower",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Crossguard",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Inspiring Spell",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Impact Hit",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Earth's Promise",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Wind's Promise",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  },
+  "Brawler": {
+   "kr_name": null,
+   "fighter_alias": "Fighter",
+   "skills": [
+    {
+     "name": "Combo Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Rampage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Chain Fist",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Spinning Kick",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Explosive Fist",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Ascending Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Parchment"
+     ],
+     "rates": {
+      "Parchment": 16.66
+     }
+    },
+    {
+     "name": "Flying Kick",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Gale Strike",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Typhoon Barrage",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Ground Slam",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Iron Mountain Charge",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Defiance",
+     "alt_names": [],
+     "type": "active",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Compass"
+     ],
+     "rates": {
+      "Compass": 16.66
+     }
+    },
+    {
+     "name": "Mind Shift",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Frontal Breakthrough",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Rampage Amplification",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Impact Blow",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Revitalization Contract",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Bell"
+     ],
+     "rates": {
+      "Bell": 20
+     }
+    },
+    {
+     "name": "Hold the Line",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Intimidation",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Impact Hit",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Colossal Rage",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    },
+    {
+     "name": "Lightweight",
+     "alt_names": [],
+     "type": "passive",
+     "slots": [
+      "Chalice",
+      "Scales",
+      "Mirror"
+     ],
+     "rates": {
+      "Mirror": 20
+     }
+    }
+   ]
+  }
+ }
+}

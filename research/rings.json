@@ -1,0 +1,27 @@
+{"source_notes":"Ring pool from metabot.gg gartua-ring (Global build). Rules from gamewith.ai (KR odds), gameplay.tips, aion2.gg, wikily.gg, lum.gg, search snippets. No Korean source retrieved (inven search returned nothing useful).",
+"rings":[
+{"name":"Gartua Ring","grade":"Unique","obtain":"Eternal Gartua 12.9% (Eternal Isle), Immortal Gartua 12.9% (Immortal Isle), Gartua's Loot Chest (Bound) 2.5%; item lvl 70; soul-bound","skill_level":1,"skill_lines_max":null},
+{"name":"Berk Ring","grade":"Unique","obtain":"Krao Cave (Conquest/Hard) guaranteed selection, Abyssal Forge: Ludra, Krao Cave expedition, Krao/Berk Accessory Selection Chest; item lvl 54","skill_level":1,"skill_lines_max":4},
+{"name":"Kaira Ring","grade":null,"obtain":null,"skill_level":1,"skill_lines_max":4},
+{"name":"Abyssal Ring (Gladiator example on gamewith simulator)","grade":null,"obtain":null,"skill_level":1,"skill_lines_max":4}
+],
+"ring_skills":{
+"Cleric":["Earth's Retribution","Debilitating Mark","Chain of Torment","Condemnation","Radiant Recovery","Bolt","Judgment Thunder","Divine Aura","Light of Regeneration","Healing Light","Lightning Strike Scattershot","Defiance"],
+"Ranger":["Snipe","Snare Shot","Drill Dart","Burst Arrow","Explosion Trap","Tempest Shot","Deadshot","Marking Shot","Suppressing Arrow","Gale Arrow","Arrow Scattershot","Defiance"],
+"Chanter":["Onslaught","Rushing Smash","Wave Blow","Heat Wave Blow","Dark Crush","Spinning Strike","Incandescent Blow","Impactful Crush","Tremor Crush","Recuperation","Gust Rampage","Defiance"],
+"Brawler":["Flurry","Rampage","Chain Fist","Sweeping Kick","Exploding Fist","Ascending Blow","Roundhouse","Whirlwind","Typhoon Flurry","Ground Smash","Shoulder Tackle","Defiance"],
+"Templar":["Vicious Strike","Poach","Annihilate","Judgment","Debilitating Smash","Punishment","Pummel","Shield Smite","Shield Rush","Warding Strike","Flash Rampage","Defiance"],
+"Assassin":["Quick Slice","Shadowstrike","Heart Gore","Whirlwind Slice","Shadow Fall","Insignia Explosion","Ambush","Savage Roar","Infiltrate","Flash Slice","Storm Rampage","Defiance"],
+"Sorcerer":["Flame Arrow","Firestorm","Blaze","Frost Burst","Wish of Concentration","Hellfire","Ice Chain","Bittercold Wind","Frost","Winter's Shackles","Flame Scattershot","Defiance"],
+"Gladiator":["Keen Strike","Leaping Slam","Overhead Slam","Ankle Slice","Aerial Snare","Ruinous Blow","Rending Blow","Mocking Blade","Rush Strike","Crushing Wave","Sword Aura Rampage","Defiance"],
+"Spiritmaster":["Cold Shock","Summon: Fire Spirit","Jointstrike: Curse","Summon: Earth Spirit","Dimensional Control","Elemental Fusion","Combustion","Summon: Water Spirit","Soul's Cry","Summon: Wind Spirit","Rapid Scattershot","Defiance"]},
+"rules":{
+"ring_skill_pool":"12 active skills per class (= Parchment 6 + Compass 6 pools; Gladiator Keen Strike/Leaping Slam/Overhead Slam/Ankle Slice/Aerial Snare/Ruinous Blow confirmed Parchment on gamewith, all in ring pool). Full match not verified for other classes.",
+"ring_skill_lines":"Each ring line = +1 level to one active skill. Rings get 4 properties on first soul-bind; each can be a skill line (aion2.gg: 20% per slot); max 4 skill lines; same skill cannot repeat on one item; own class only.",
+"card_options_by_grade":{"Common":1,"Rare":2,"Epic":3,"Unique":4},
+"card_option_start_level":1,
+"max_level_per_option":4,
+"enhance":"Each enhance level (Common +2, Rare +3, Epic +4, Unique +5 max) adds +1 level to a random skill option already on the card (cap Lv4). Card with no skills gets a small stat boost. Likely, not exact: Unique can reach 4 options and up to 5 growths.",
+"stacking":"Different sources add: skill points 10 (max) + Daevanion up to +4 + arcana + ring lines; level 20 breakpoint example 10+4+4+2. Per-card option caps at +4, so reaching more needs the same skill on a second card (implies cross-card additive stacking; one guide only).",
+"total_cap":null,
+"total_cap_note":"Guides cite level 20 as the key breakpoint (8/12/16/20 specialties); stigma may reach 20-25. No source states a hard total cap."}}
